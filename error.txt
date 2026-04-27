@@ -1,0 +1,441 @@
+postgres | 2026-04-27 12:49:28.958 | Error: Database is uninitialized and superuser password is not specified.
+postgres | 2026-04-27 12:49:28.958 |        You must specify POSTGRES_PASSWORD to a non-empty value for the
+postgres | 2026-04-27 12:49:28.958 |        superuser. For example, "-e POSTGRES_PASSWORD=password" on "docker run".
+postgres | 2026-04-27 12:49:28.958 | 
+postgres | 2026-04-27 12:49:28.958 |        You may also use "POSTGRES_HOST_AUTH_METHOD=trust" to allow all
+postgres | 2026-04-27 12:49:28.958 |        connections without a password. This is *not* recommended.
+postgres | 2026-04-27 12:49:28.958 | 
+postgres | 2026-04-27 12:49:28.958 |        See PostgreSQL documentation about "trust":
+postgres | 2026-04-27 12:49:28.958 |        https://www.postgresql.org/docs/current/auth-trust.html
+minio    | 2026-04-27 12:49:29.460 | INFO: Formatting 1st pool, 1 set(s), 1 drives per set.
+minio    | 2026-04-27 12:49:29.460 | INFO: WARNING: Host local has more than 0 drives of set. A host failure will result in data becoming unavailable.
+minio    | 2026-04-27 12:49:29.576 | MinIO Object Storage Server
+minio    | 2026-04-27 12:49:29.577 | Copyright: 2015-2026 MinIO, Inc.
+minio    | 2026-04-27 12:49:29.577 | License: GNU AGPLv3 - https://www.gnu.org/licenses/agpl-3.0.html
+minio    | 2026-04-27 12:49:29.577 | Version: RELEASE.2025-09-07T16-13-09Z (go1.24.6 linux/amd64)
+minio    | 2026-04-27 12:49:29.577 | 
+minio    | 2026-04-27 12:49:29.577 | API: http://localhost:9000 
+minio    | 2026-04-27 12:49:29.577 | WebUI: http://172.18.0.3:9001 http://127.0.0.1:9001  
+minio    | 2026-04-27 12:49:29.577 | 
+minio    | 2026-04-27 12:49:29.577 | Docs: https://docs.min.io
+minio    | 2026-04-27 12:49:29.577 | WARN: Detected default credentials 'minioadmin:minioadmin', we recommend that you change these values with 'MINIO_ROOT_USER' and 'MINIO_ROOT_PASSWORD' environment variables
+postgres | 2026-04-27 12:49:29.847 | Error: Database is uninitialized and superuser password is not specified.
+postgres | 2026-04-27 12:49:29.847 |        You must specify POSTGRES_PASSWORD to a non-empty value for the
+postgres | 2026-04-27 12:49:29.847 |        superuser. For example, "-e POSTGRES_PASSWORD=password" on "docker run".
+postgres | 2026-04-27 12:49:29.847 | 
+postgres | 2026-04-27 12:49:29.847 |        You may also use "POSTGRES_HOST_AUTH_METHOD=trust" to allow all
+postgres | 2026-04-27 12:49:29.847 |        connections without a password. This is *not* recommended.
+postgres | 2026-04-27 12:49:29.847 | 
+postgres | 2026-04-27 12:49:29.847 |        See PostgreSQL documentation about "trust":
+postgres | 2026-04-27 12:49:29.847 |        https://www.postgresql.org/docs/current/auth-trust.html
+pgadmin  | 2026-04-27 12:49:30.451 | email config is {'CHECK_EMAIL_DELIVERABILITY': False, 'ALLOW_SPECIAL_EMAIL_DOMAINS': [], 'GLOBALLY_DELIVERABLE': True}
+postgres | 2026-04-27 12:49:30.802 | Error: Database is uninitialized and superuser password is not specified.
+postgres | 2026-04-27 12:49:30.802 |        You must specify POSTGRES_PASSWORD to a non-empty value for the
+postgres | 2026-04-27 12:49:30.802 |        superuser. For example, "-e POSTGRES_PASSWORD=password" on "docker run".
+postgres | 2026-04-27 12:49:30.802 | 
+postgres | 2026-04-27 12:49:30.802 |        You may also use "POSTGRES_HOST_AUTH_METHOD=trust" to allow all
+postgres | 2026-04-27 12:49:30.802 |        connections without a password. This is *not* recommended.
+postgres | 2026-04-27 12:49:30.802 | 
+postgres | 2026-04-27 12:49:30.802 |        See PostgreSQL documentation about "trust":
+postgres | 2026-04-27 12:49:30.802 |        https://www.postgresql.org/docs/current/auth-trust.html
+postgres | 2026-04-27 12:49:31.566 | Error: Database is uninitialized and superuser password is not specified.
+postgres | 2026-04-27 12:49:31.566 |        You must specify POSTGRES_PASSWORD to a non-empty value for the
+postgres | 2026-04-27 12:49:31.566 |        superuser. For example, "-e POSTGRES_PASSWORD=password" on "docker run".
+postgres | 2026-04-27 12:49:31.566 | 
+postgres | 2026-04-27 12:49:31.566 |        You may also use "POSTGRES_HOST_AUTH_METHOD=trust" to allow all
+postgres | 2026-04-27 12:49:31.566 |        connections without a password. This is *not* recommended.
+postgres | 2026-04-27 12:49:31.566 | 
+postgres | 2026-04-27 12:49:31.566 |        See PostgreSQL documentation about "trust":
+postgres | 2026-04-27 12:49:31.566 |        https://www.postgresql.org/docs/current/auth-trust.html
+postgres | 2026-04-27 12:49:32.698 | Error: Database is uninitialized and superuser password is not specified.
+postgres | 2026-04-27 12:49:32.699 |        You must specify POSTGRES_PASSWORD to a non-empty value for the
+postgres | 2026-04-27 12:49:32.699 |        superuser. For example, "-e POSTGRES_PASSWORD=password" on "docker run".
+postgres | 2026-04-27 12:49:32.699 | 
+postgres | 2026-04-27 12:49:32.699 |        You may also use "POSTGRES_HOST_AUTH_METHOD=trust" to allow all
+postgres | 2026-04-27 12:49:32.699 |        connections without a password. This is *not* recommended.
+postgres | 2026-04-27 12:49:32.699 | 
+postgres | 2026-04-27 12:49:32.699 |        See PostgreSQL documentation about "trust":
+postgres | 2026-04-27 12:49:32.699 |        https://www.postgresql.org/docs/current/auth-trust.html
+postgres | 2026-04-27 12:49:34.628 | Error: Database is uninitialized and superuser password is not specified.
+postgres | 2026-04-27 12:49:34.628 |        You must specify POSTGRES_PASSWORD to a non-empty value for the
+postgres | 2026-04-27 12:49:34.628 |        superuser. For example, "-e POSTGRES_PASSWORD=password" on "docker run".
+postgres | 2026-04-27 12:49:34.628 | 
+postgres | 2026-04-27 12:49:34.628 |        You may also use "POSTGRES_HOST_AUTH_METHOD=trust" to allow all
+postgres | 2026-04-27 12:49:34.628 |        connections without a password. This is *not* recommended.
+postgres | 2026-04-27 12:49:34.628 | 
+postgres | 2026-04-27 12:49:34.628 |        See PostgreSQL documentation about "trust":
+postgres | 2026-04-27 12:49:34.628 |        https://www.postgresql.org/docs/current/auth-trust.html
+postgres | 2026-04-27 12:49:38.182 | Error: Database is uninitialized and superuser password is not specified.
+postgres | 2026-04-27 12:49:38.182 |        You must specify POSTGRES_PASSWORD to a non-empty value for the
+postgres | 2026-04-27 12:49:38.182 |        superuser. For example, "-e POSTGRES_PASSWORD=password" on "docker run".
+postgres | 2026-04-27 12:49:38.182 | 
+postgres | 2026-04-27 12:49:38.182 |        You may also use "POSTGRES_HOST_AUTH_METHOD=trust" to allow all
+postgres | 2026-04-27 12:49:38.182 |        connections without a password. This is *not* recommended.
+postgres | 2026-04-27 12:49:38.182 | 
+postgres | 2026-04-27 12:49:38.182 |        See PostgreSQL documentation about "trust":
+postgres | 2026-04-27 12:49:38.182 |        https://www.postgresql.org/docs/current/auth-trust.html
+pgadmin  | 2026-04-27 12:49:38.798 | /venv/lib/python3.14/site-packages/sshtunnel.py:1040: SyntaxWarning: 'return' in a 'finally' block
+pgadmin  | 2026-04-27 12:49:38.798 |   return (ssh_host,
+postgres | 2026-04-27 12:49:44.964 | Error: Database is uninitialized and superuser password is not specified.
+postgres | 2026-04-27 12:49:44.964 |        You must specify POSTGRES_PASSWORD to a non-empty value for the
+postgres | 2026-04-27 12:49:44.964 |        superuser. For example, "-e POSTGRES_PASSWORD=password" on "docker run".
+postgres | 2026-04-27 12:49:44.964 | 
+postgres | 2026-04-27 12:49:44.964 |        You may also use "POSTGRES_HOST_AUTH_METHOD=trust" to allow all
+postgres | 2026-04-27 12:49:44.964 |        connections without a password. This is *not* recommended.
+postgres | 2026-04-27 12:49:44.964 | 
+postgres | 2026-04-27 12:49:44.964 |        See PostgreSQL documentation about "trust":
+postgres | 2026-04-27 12:49:44.964 |        https://www.postgresql.org/docs/current/auth-trust.html
+pgadmin  | 2026-04-27 12:49:49.907 | NOTE: Configuring authentication for SERVER mode.
+pgadmin  | 2026-04-27 12:49:49.907 | 
+pgadmin  | 2026-04-27 12:49:49.907 | pgAdmin 4 - Application Initialisation
+pgadmin  | 2026-04-27 12:49:49.907 | ======================================
+pgadmin  | 2026-04-27 12:49:49.907 | 
+postgres | 2026-04-27 12:49:58.243 | Error: Database is uninitialized and superuser password is not specified.
+postgres | 2026-04-27 12:49:58.243 |        You must specify POSTGRES_PASSWORD to a non-empty value for the
+postgres | 2026-04-27 12:49:58.243 |        superuser. For example, "-e POSTGRES_PASSWORD=password" on "docker run".
+postgres | 2026-04-27 12:49:58.243 | 
+postgres | 2026-04-27 12:49:58.243 |        You may also use "POSTGRES_HOST_AUTH_METHOD=trust" to allow all
+postgres | 2026-04-27 12:49:58.243 |        connections without a password. This is *not* recommended.
+postgres | 2026-04-27 12:49:58.243 | 
+postgres | 2026-04-27 12:49:58.243 |        See PostgreSQL documentation about "trust":
+postgres | 2026-04-27 12:49:58.243 |        https://www.postgresql.org/docs/current/auth-trust.html
+pgadmin  | 2026-04-27 12:50:06.610 | postfix/postlog: starting the Postfix mail system
+pgadmin  | 2026-04-27 12:50:18.307 | [2026-04-27 10:50:18 +0000] [1] [INFO] Starting gunicorn 23.0.0
+pgadmin  | 2026-04-27 12:50:18.308 | [2026-04-27 10:50:18 +0000] [1] [INFO] Listening at: http://[::]:80 (1)
+pgadmin  | 2026-04-27 12:50:18.308 | [2026-04-27 10:50:18 +0000] [1] [INFO] Using worker: gthread
+pgadmin  | 2026-04-27 12:50:18.325 | [2026-04-27 10:50:18 +0000] [122] [INFO] Booting worker with pid: 122
+pgadmin  | 2026-04-27 12:50:19.112 | /venv/lib/python3.14/site-packages/sshtunnel.py:1040: SyntaxWarning: 'return' in a 'finally' block
+pgadmin  | 2026-04-27 12:50:19.112 |   return (ssh_host,
+postgres | 2026-04-27 12:50:24.108 | Error: Database is uninitialized and superuser password is not specified.
+postgres | 2026-04-27 12:50:24.108 |        You must specify POSTGRES_PASSWORD to a non-empty value for the
+postgres | 2026-04-27 12:50:24.108 |        superuser. For example, "-e POSTGRES_PASSWORD=password" on "docker run".
+postgres | 2026-04-27 12:50:24.108 | 
+postgres | 2026-04-27 12:50:24.108 |        You may also use "POSTGRES_HOST_AUTH_METHOD=trust" to allow all
+postgres | 2026-04-27 12:50:24.108 |        connections without a password. This is *not* recommended.
+postgres | 2026-04-27 12:50:24.108 | 
+postgres | 2026-04-27 12:50:24.108 |        See PostgreSQL documentation about "trust":
+postgres | 2026-04-27 12:50:24.108 |        https://www.postgresql.org/docs/current/auth-trust.html
+postgres | 2026-04-27 12:51:15.617 | Error: Database is uninitialized and superuser password is not specified.
+postgres | 2026-04-27 12:51:15.617 |        You must specify POSTGRES_PASSWORD to a non-empty value for the
+postgres | 2026-04-27 12:51:15.617 |        superuser. For example, "-e POSTGRES_PASSWORD=password" on "docker run".
+postgres | 2026-04-27 12:51:15.617 | 
+postgres | 2026-04-27 12:51:15.617 |        You may also use "POSTGRES_HOST_AUTH_METHOD=trust" to allow all
+postgres | 2026-04-27 12:51:15.617 |        connections without a password. This is *not* recommended.
+postgres | 2026-04-27 12:51:15.617 | 
+postgres | 2026-04-27 12:51:15.617 |        See PostgreSQL documentation about "trust":
+postgres | 2026-04-27 12:51:15.617 |        https://www.postgresql.org/docs/current/auth-trust.html
+postgres | 2026-04-27 12:52:15.932 | Error: Database is uninitialized and superuser password is not specified.
+postgres | 2026-04-27 12:52:15.932 |        You must specify POSTGRES_PASSWORD to a non-empty value for the
+postgres | 2026-04-27 12:52:15.932 |        superuser. For example, "-e POSTGRES_PASSWORD=password" on "docker run".
+postgres | 2026-04-27 12:52:15.932 | 
+postgres | 2026-04-27 12:52:15.932 |        You may also use "POSTGRES_HOST_AUTH_METHOD=trust" to allow all
+postgres | 2026-04-27 12:52:15.932 |        connections without a password. This is *not* recommended.
+postgres | 2026-04-27 12:52:15.932 | 
+postgres | 2026-04-27 12:52:15.932 |        See PostgreSQL documentation about "trust":
+postgres | 2026-04-27 12:52:15.932 |        https://www.postgresql.org/docs/current/auth-trust.html
+postgres | 2026-04-27 12:53:16.176 | Error: Database is uninitialized and superuser password is not specified.
+postgres | 2026-04-27 12:53:16.176 |        You must specify POSTGRES_PASSWORD to a non-empty value for the
+postgres | 2026-04-27 12:53:16.176 |        superuser. For example, "-e POSTGRES_PASSWORD=password" on "docker run".
+postgres | 2026-04-27 12:53:16.176 | 
+postgres | 2026-04-27 12:53:16.176 |        You may also use "POSTGRES_HOST_AUTH_METHOD=trust" to allow all
+postgres | 2026-04-27 12:53:16.176 |        connections without a password. This is *not* recommended.
+postgres | 2026-04-27 12:53:16.176 | 
+postgres | 2026-04-27 12:53:16.176 |        See PostgreSQL documentation about "trust":
+postgres | 2026-04-27 12:53:16.176 |        https://www.postgresql.org/docs/current/auth-trust.html
+frontend | 2026-04-27 12:53:23.866 | 
+frontend | 2026-04-27 12:53:23.866 | > react@0.0.0 dev
+frontend | 2026-04-27 12:53:23.866 | > vite --host 0.0.0.0 --port 5173
+frontend | 2026-04-27 12:53:23.866 | 
+frontend | 2026-04-27 12:53:24.466 | 
+frontend | 2026-04-27 12:53:24.466 |   VITE v8.0.3  ready in 524 ms
+frontend | 2026-04-27 12:53:24.466 | 
+frontend | 2026-04-27 12:53:24.467 |   ➜  Local:   http://localhost:5173/
+frontend | 2026-04-27 12:53:24.467 |   ➜  Network: http://172.18.0.2:5173/
+backend  | 2026-04-27 12:53:26.991 | 
+backend  | 2026-04-27 12:53:26.991 |   .   ____          _            __ _ _
+backend  | 2026-04-27 12:53:26.991 |  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+backend  | 2026-04-27 12:53:26.991 | ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+backend  | 2026-04-27 12:53:26.991 |  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+backend  | 2026-04-27 12:53:26.991 |   '  |____| .__|_| |_|_| |_\__, | / / / /
+backend  | 2026-04-27 12:53:26.991 |  =========|_|==============|___/=/_/_/_/
+backend  | 2026-04-27 12:53:26.991 | 
+backend  | 2026-04-27 12:53:26.992 |  :: Spring Boot ::                (v4.0.2)
+backend  | 2026-04-27 12:53:26.992 | 
+backend  | 2026-04-27 12:53:27.149 | 2026-04-27T10:53:27.143Z  INFO 1 --- [Wolfship] [           main] com.example.backend.BackendApplication   : Starting BackendApplication v0.0.1-SNAPSHOT using Java 21.0.10 with PID 1 (/app/app.jar started by root in /app)
+backend  | 2026-04-27 12:53:27.152 | 2026-04-27T10:53:27.151Z  INFO 1 --- [Wolfship] [           main] com.example.backend.BackendApplication   : No active profile set, falling back to 1 default profile: "default"
+backend  | 2026-04-27 12:53:28.674 | 2026-04-27T10:53:28.673Z  INFO 1 --- [Wolfship] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+backend  | 2026-04-27 12:53:28.805 | 2026-04-27T10:53:28.802Z  INFO 1 --- [Wolfship] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 116 ms. Found 11 JPA repository interfaces.
+backend  | 2026-04-27 12:53:29.889 | 2026-04-27T10:53:29.889Z  INFO 1 --- [Wolfship] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+backend  | 2026-04-27 12:53:29.913 | 2026-04-27T10:53:29.912Z  INFO 1 --- [Wolfship] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+backend  | 2026-04-27 12:53:29.913 | 2026-04-27T10:53:29.913Z  INFO 1 --- [Wolfship] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.15]
+backend  | 2026-04-27 12:53:29.968 | 2026-04-27T10:53:29.968Z  INFO 1 --- [Wolfship] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 2666 ms
+backend  | 2026-04-27 12:53:30.015 | 2026-04-27T10:53:30.014Z ERROR 1 --- [Wolfship] [           main] t.s.DeferredServletContainerInitializers : Error starting Tomcat context. Exception: org.springframework.beans.factory.UnsatisfiedDependencyException. Message: Error creating bean with name 'jwtAuthenticationFilter' defined in URL [jar:nested:/app/app.jar/!BOOT-INF/classes/!/com/example/backend/security/jwt/JwtAuthenticationFilter.class]: Unsatisfied dependency expressed through constructor parameter 0: Error creating bean with name 'jwtService': Unsatisfied dependency expressed through field 'expirationMs': Failed to convert value of type 'java.lang.String' to required type 'long'; For input string: ""
+backend  | 2026-04-27 12:53:30.095 | 2026-04-27T10:53:30.090Z  INFO 1 --- [Wolfship] [           main] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
+backend  | 2026-04-27 12:53:30.128 | 2026-04-27T10:53:30.124Z  WARN 1 --- [Wolfship] [           main] ConfigServletWebServerApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.context.ApplicationContextException: Unable to start web server
+backend  | 2026-04-27 12:53:30.145 | 2026-04-27T10:53:30.145Z  INFO 1 --- [Wolfship] [           main] .s.b.a.l.ConditionEvaluationReportLogger : 
+backend  | 2026-04-27 12:53:30.145 | 
+backend  | 2026-04-27 12:53:30.145 | Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+backend  | 2026-04-27 12:53:30.205 | 2026-04-27T10:53:30.197Z ERROR 1 --- [Wolfship] [           main] o.s.boot.SpringApplication               : Application run failed
+backend  | 2026-04-27 12:53:30.205 | 
+backend  | 2026-04-27 12:53:30.205 | org.springframework.context.ApplicationContextException: Unable to start web server
+backend  | 2026-04-27 12:53:30.205 | 	at org.springframework.boot.web.server.servlet.context.ServletWebServerApplicationContext.onRefresh(ServletWebServerApplicationContext.java:167) ~[spring-boot-web-server-4.0.2.jar!/:4.0.2]
+backend  | 2026-04-27 12:53:30.205 | 	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:614) ~[spring-context-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:53:30.205 | 	at org.springframework.boot.web.server.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:143) ~[spring-boot-web-server-4.0.2.jar!/:4.0.2]
+backend  | 2026-04-27 12:53:30.205 | 	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:756) ~[spring-boot-4.0.2.jar!/:4.0.2]
+backend  | 2026-04-27 12:53:30.205 | 	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:445) ~[spring-boot-4.0.2.jar!/:4.0.2]
+backend  | 2026-04-27 12:53:30.205 | 	at org.springframework.boot.SpringApplication.run(SpringApplication.java:321) ~[spring-boot-4.0.2.jar!/:4.0.2]
+backend  | 2026-04-27 12:53:30.205 | 	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1365) ~[spring-boot-4.0.2.jar!/:4.0.2]
+backend  | 2026-04-27 12:53:30.205 | 	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1354) ~[spring-boot-4.0.2.jar!/:4.0.2]
+backend  | 2026-04-27 12:53:30.205 | 	at com.example.backend.BackendApplication.main(BackendApplication.java:14) ~[!/:0.0.1-SNAPSHOT]
+backend  | 2026-04-27 12:53:30.205 | 	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(Unknown Source) ~[na:na]
+backend  | 2026-04-27 12:53:30.205 | 	at java.base/java.lang.reflect.Method.invoke(Unknown Source) ~[na:na]
+backend  | 2026-04-27 12:53:30.205 | 	at org.springframework.boot.loader.launch.Launcher.launch(Launcher.java:106) ~[app.jar:0.0.1-SNAPSHOT]
+backend  | 2026-04-27 12:53:30.205 | 	at org.springframework.boot.loader.launch.Launcher.launch(Launcher.java:64) ~[app.jar:0.0.1-SNAPSHOT]
+backend  | 2026-04-27 12:53:30.205 | 	at org.springframework.boot.loader.launch.JarLauncher.main(JarLauncher.java:40) ~[app.jar:0.0.1-SNAPSHOT]
+backend  | 2026-04-27 12:53:30.205 | Caused by: org.springframework.boot.web.server.WebServerException: Unable to start embedded Tomcat
+backend  | 2026-04-27 12:53:30.205 | 	at org.springframework.boot.tomcat.TomcatWebServer.initialize(TomcatWebServer.java:150) ~[spring-boot-tomcat-4.0.2.jar!/:4.0.2]
+backend  | 2026-04-27 12:53:30.205 | 	at org.springframework.boot.tomcat.TomcatWebServer.<init>(TomcatWebServer.java:110) ~[spring-boot-tomcat-4.0.2.jar!/:4.0.2]
+backend  | 2026-04-27 12:53:30.205 | 	at org.springframework.boot.tomcat.servlet.TomcatServletWebServerFactory.getTomcatWebServer(TomcatServletWebServerFactory.java:408) ~[spring-boot-tomcat-4.0.2.jar!/:4.0.2]
+backend  | 2026-04-27 12:53:30.205 | 	at org.springframework.boot.tomcat.servlet.TomcatServletWebServerFactory.getWebServer(TomcatServletWebServerFactory.java:166) ~[spring-boot-tomcat-4.0.2.jar!/:4.0.2]
+backend  | 2026-04-27 12:53:30.205 | 	at org.springframework.boot.web.server.servlet.context.ServletWebServerApplicationContext.createWebServer(ServletWebServerApplicationContext.java:190) ~[spring-boot-web-server-4.0.2.jar!/:4.0.2]
+backend  | 2026-04-27 12:53:30.205 | 	at org.springframework.boot.web.server.servlet.context.ServletWebServerApplicationContext.onRefresh(ServletWebServerApplicationContext.java:164) ~[spring-boot-web-server-4.0.2.jar!/:4.0.2]
+backend  | 2026-04-27 12:53:30.205 | 	... 13 common frames omitted
+backend  | 2026-04-27 12:53:30.205 | Caused by: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'jwtAuthenticationFilter' defined in URL [jar:nested:/app/app.jar/!BOOT-INF/classes/!/com/example/backend/security/jwt/JwtAuthenticationFilter.class]: Unsatisfied dependency expressed through constructor parameter 0: Error creating bean with name 'jwtService': Unsatisfied dependency expressed through field 'expirationMs': Failed to convert value of type 'java.lang.String' to required type 'long'; For input string: ""
+backend  | 2026-04-27 12:53:30.205 | 	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:804) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:53:30.205 | 	at org.springframework.beans.factory.support.ConstructorResolver.autowireConstructor(ConstructorResolver.java:240) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:53:30.205 | 	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.autowireConstructor(AbstractAutowireCapableBeanFactory.java:1382) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:53:30.205 | 	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1221) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:53:30.205 | 	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:565) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:53:30.205 | 	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:525) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:53:30.205 | 	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:333) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:53:30.205 | 	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:371) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:53:30.205 | 	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:331) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:53:30.205 | 	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:201) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:53:30.205 | 	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.getOrderedBeansOfType(ServletContextInitializerBeans.java:231) ~[spring-boot-4.0.2.jar!/:4.0.2]
+backend  | 2026-04-27 12:53:30.205 | 	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.addAsRegistrationBean(ServletContextInitializerBeans.java:185) ~[spring-boot-4.0.2.jar!/:4.0.2]
+backend  | 2026-04-27 12:53:30.205 | 	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.addAsRegistrationBean(ServletContextInitializerBeans.java:180) ~[spring-boot-4.0.2.jar!/:4.0.2]
+backend  | 2026-04-27 12:53:30.205 | 	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.addAdaptableBeans(ServletContextInitializerBeans.java:165) ~[spring-boot-4.0.2.jar!/:4.0.2]
+backend  | 2026-04-27 12:53:30.205 | 	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.<init>(ServletContextInitializerBeans.java:97) ~[spring-boot-4.0.2.jar!/:4.0.2]
+backend  | 2026-04-27 12:53:30.205 | 	at org.springframework.boot.web.context.servlet.WebApplicationContextInitializer.initialize(WebApplicationContextInitializer.java:53) ~[spring-boot-4.0.2.jar!/:4.0.2]
+backend  | 2026-04-27 12:53:30.205 | 	at org.springframework.boot.tomcat.servlet.DeferredServletContainerInitializers.onStartup(DeferredServletContainerInitializers.java:55) ~[spring-boot-tomcat-4.0.2.jar!/:4.0.2]
+backend  | 2026-04-27 12:53:30.205 | 	at org.apache.catalina.core.StandardContext.startInternal(StandardContext.java:4416) ~[tomcat-embed-core-11.0.15.jar!/:na]
+backend  | 2026-04-27 12:53:30.205 | 	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:164) ~[tomcat-embed-core-11.0.15.jar!/:na]
+backend  | 2026-04-27 12:53:30.205 | 	at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1162) ~[tomcat-embed-core-11.0.15.jar!/:na]
+backend  | 2026-04-27 12:53:30.205 | 	at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1158) ~[tomcat-embed-core-11.0.15.jar!/:na]
+backend  | 2026-04-27 12:53:30.205 | 	at java.base/java.util.concurrent.FutureTask.run(Unknown Source) ~[na:na]
+backend  | 2026-04-27 12:53:30.205 | 	at org.apache.tomcat.util.threads.InlineExecutorService.execute(InlineExecutorService.java:81) ~[tomcat-embed-core-11.0.15.jar!/:na]
+backend  | 2026-04-27 12:53:30.205 | 	at java.base/java.util.concurrent.AbstractExecutorService.submit(Unknown Source) ~[na:na]
+backend  | 2026-04-27 12:53:30.205 | 	at org.apache.catalina.core.ContainerBase.startInternal(ContainerBase.java:714) ~[tomcat-embed-core-11.0.15.jar!/:na]
+backend  | 2026-04-27 12:53:30.205 | 	at org.apache.catalina.core.StandardHost.startInternal(StandardHost.java:780) ~[tomcat-embed-core-11.0.15.jar!/:na]
+backend  | 2026-04-27 12:53:30.205 | 	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:164) ~[tomcat-embed-core-11.0.15.jar!/:na]
+backend  | 2026-04-27 12:53:30.205 | 	at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1162) ~[tomcat-embed-core-11.0.15.jar!/:na]
+backend  | 2026-04-27 12:53:30.205 | 	at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1158) ~[tomcat-embed-core-11.0.15.jar!/:na]
+backend  | 2026-04-27 12:53:30.205 | 	at java.base/java.util.concurrent.FutureTask.run(Unknown Source) ~[na:na]
+backend  | 2026-04-27 12:53:30.205 | 	at org.apache.tomcat.util.threads.InlineExecutorService.execute(InlineExecutorService.java:81) ~[tomcat-embed-core-11.0.15.jar!/:na]
+backend  | 2026-04-27 12:53:30.205 | 	at java.base/java.util.concurrent.AbstractExecutorService.submit(Unknown Source) ~[na:na]
+backend  | 2026-04-27 12:53:30.205 | 	at org.apache.catalina.core.ContainerBase.startInternal(ContainerBase.java:714) ~[tomcat-embed-core-11.0.15.jar!/:na]
+backend  | 2026-04-27 12:53:30.205 | 	at org.apache.catalina.core.StandardEngine.startInternal(StandardEngine.java:201) ~[tomcat-embed-core-11.0.15.jar!/:na]
+backend  | 2026-04-27 12:53:30.205 | 	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:164) ~[tomcat-embed-core-11.0.15.jar!/:na]
+backend  | 2026-04-27 12:53:30.205 | 	at org.apache.catalina.core.StandardService.startInternal(StandardService.java:410) ~[tomcat-embed-core-11.0.15.jar!/:na]
+backend  | 2026-04-27 12:53:30.205 | 	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:164) ~[tomcat-embed-core-11.0.15.jar!/:na]
+backend  | 2026-04-27 12:53:30.205 | 	at org.apache.catalina.core.StandardServer.startInternal(StandardServer.java:864) ~[tomcat-embed-core-11.0.15.jar!/:na]
+backend  | 2026-04-27 12:53:30.205 | 	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:164) ~[tomcat-embed-core-11.0.15.jar!/:na]
+backend  | 2026-04-27 12:53:30.205 | 	at org.apache.catalina.startup.Tomcat.start(Tomcat.java:435) ~[tomcat-embed-core-11.0.15.jar!/:na]
+backend  | 2026-04-27 12:53:30.205 | 	at org.springframework.boot.tomcat.TomcatWebServer.initialize(TomcatWebServer.java:131) ~[spring-boot-tomcat-4.0.2.jar!/:4.0.2]
+backend  | 2026-04-27 12:53:30.205 | 	... 18 common frames omitted
+backend  | 2026-04-27 12:53:30.205 | Caused by: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'jwtService': Unsatisfied dependency expressed through field 'expirationMs': Failed to convert value of type 'java.lang.String' to required type 'long'; For input string: ""
+backend  | 2026-04-27 12:53:30.205 | 	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.resolveFieldValue(AutowiredAnnotationBeanPostProcessor.java:766) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:53:30.205 | 	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.inject(AutowiredAnnotationBeanPostProcessor.java:747) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:53:30.205 | 	at org.springframework.beans.factory.annotation.InjectionMetadata.inject(InjectionMetadata.java:146) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:53:30.205 | 	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.postProcessProperties(AutowiredAnnotationBeanPostProcessor.java:492) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:53:30.205 | 	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.populateBean(AbstractAutowireCapableBeanFactory.java:1446) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:53:30.205 | 	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:602) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:53:30.205 | 	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:525) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:53:30.205 | 	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:333) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:53:30.205 | 	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:371) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:53:30.205 | 	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:331) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:53:30.205 | 	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:201) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:53:30.205 | 	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveBean(DefaultListableBeanFactory.java:1225) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:53:30.205 | 	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1704) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:53:30.205 | 	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1651) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:53:30.205 | 	at org.springframework.beans.factory.support.ConstructorResolver.resolveAutowiredArgument(ConstructorResolver.java:912) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:53:30.205 | 	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:791) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:53:30.205 | 	... 58 common frames omitted
+backend  | 2026-04-27 12:53:30.205 | Caused by: org.springframework.beans.TypeMismatchException: Failed to convert value of type 'java.lang.String' to required type 'long'; For input string: ""
+backend  | 2026-04-27 12:53:30.205 | 	at org.springframework.beans.TypeConverterSupport.convertIfNecessary(TypeConverterSupport.java:82) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:53:30.205 | 	at org.springframework.beans.TypeConverterSupport.convertIfNecessary(TypeConverterSupport.java:67) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:53:30.205 | 	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1679) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:53:30.205 | 	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1651) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:53:30.205 | 	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.resolveFieldValue(AutowiredAnnotationBeanPostProcessor.java:763) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:53:30.205 | 	... 73 common frames omitted
+backend  | 2026-04-27 12:53:30.205 | Caused by: java.lang.NumberFormatException: For input string: ""
+backend  | 2026-04-27 12:53:30.205 | 	at java.base/java.lang.NumberFormatException.forInputString(Unknown Source) ~[na:na]
+backend  | 2026-04-27 12:53:30.205 | 	at java.base/java.lang.Long.parseLong(Unknown Source) ~[na:na]
+backend  | 2026-04-27 12:53:30.205 | 	at java.base/java.lang.Long.valueOf(Unknown Source) ~[na:na]
+backend  | 2026-04-27 12:53:30.205 | 	at org.springframework.util.NumberUtils.parseNumber(NumberUtils.java:204) ~[spring-core-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:53:30.205 | 	at org.springframework.beans.propertyeditors.CustomNumberEditor.setAsText(CustomNumberEditor.java:115) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:53:30.205 | 	at org.springframework.beans.TypeConverterDelegate.doConvertTextValue(TypeConverterDelegate.java:434) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:53:30.205 | 	at org.springframework.beans.TypeConverterDelegate.doConvertValue(TypeConverterDelegate.java:407) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:53:30.205 | 	at org.springframework.beans.TypeConverterDelegate.convertIfNecessary(TypeConverterDelegate.java:158) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:53:30.205 | 	at org.springframework.beans.TypeConverterSupport.convertIfNecessary(TypeConverterSupport.java:75) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:53:30.205 | 	... 77 common frames omitted
+backend  | 2026-04-27 12:53:30.205 | 
+backend  | 2026-04-27 12:54:06.425 | 
+backend  | 2026-04-27 12:54:06.425 |   .   ____          _            __ _ _
+backend  | 2026-04-27 12:54:06.425 |  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+backend  | 2026-04-27 12:54:06.425 | ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+backend  | 2026-04-27 12:54:06.425 |  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+backend  | 2026-04-27 12:54:06.425 |   '  |____| .__|_| |_|_| |_\__, | / / / /
+backend  | 2026-04-27 12:54:06.425 |  =========|_|==============|___/=/_/_/_/
+backend  | 2026-04-27 12:54:06.425 | 
+backend  | 2026-04-27 12:54:06.426 |  :: Spring Boot ::                (v4.0.2)
+backend  | 2026-04-27 12:54:06.426 | 
+backend  | 2026-04-27 12:54:06.554 | 2026-04-27T10:54:06.545Z  INFO 1 --- [Wolfship] [           main] com.example.backend.BackendApplication   : Starting BackendApplication v0.0.1-SNAPSHOT using Java 21.0.10 with PID 1 (/app/app.jar started by root in /app)
+backend  | 2026-04-27 12:54:06.557 | 2026-04-27T10:54:06.556Z  INFO 1 --- [Wolfship] [           main] com.example.backend.BackendApplication   : No active profile set, falling back to 1 default profile: "default"
+backend  | 2026-04-27 12:54:08.327 | 2026-04-27T10:54:08.326Z  INFO 1 --- [Wolfship] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+backend  | 2026-04-27 12:54:08.474 | 2026-04-27T10:54:08.474Z  INFO 1 --- [Wolfship] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 126 ms. Found 11 JPA repository interfaces.
+backend  | 2026-04-27 12:54:09.521 | 2026-04-27T10:54:09.520Z  INFO 1 --- [Wolfship] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+backend  | 2026-04-27 12:54:09.538 | 2026-04-27T10:54:09.538Z  INFO 1 --- [Wolfship] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+backend  | 2026-04-27 12:54:09.539 | 2026-04-27T10:54:09.538Z  INFO 1 --- [Wolfship] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.15]
+backend  | 2026-04-27 12:54:09.594 | 2026-04-27T10:54:09.593Z  INFO 1 --- [Wolfship] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 2797 ms
+backend  | 2026-04-27 12:54:09.634 | 2026-04-27T10:54:09.634Z ERROR 1 --- [Wolfship] [           main] t.s.DeferredServletContainerInitializers : Error starting Tomcat context. Exception: org.springframework.beans.factory.UnsatisfiedDependencyException. Message: Error creating bean with name 'jwtAuthenticationFilter' defined in URL [jar:nested:/app/app.jar/!BOOT-INF/classes/!/com/example/backend/security/jwt/JwtAuthenticationFilter.class]: Unsatisfied dependency expressed through constructor parameter 0: Error creating bean with name 'jwtService': Unsatisfied dependency expressed through field 'expirationMs': Failed to convert value of type 'java.lang.String' to required type 'long'; For input string: ""
+backend  | 2026-04-27 12:54:09.677 | 2026-04-27T10:54:09.677Z  INFO 1 --- [Wolfship] [           main] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
+backend  | 2026-04-27 12:54:09.692 | 2026-04-27T10:54:09.692Z  WARN 1 --- [Wolfship] [           main] ConfigServletWebServerApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.context.ApplicationContextException: Unable to start web server
+backend  | 2026-04-27 12:54:09.706 | 2026-04-27T10:54:09.706Z  INFO 1 --- [Wolfship] [           main] .s.b.a.l.ConditionEvaluationReportLogger : 
+backend  | 2026-04-27 12:54:09.706 | 
+backend  | 2026-04-27 12:54:09.706 | Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+backend  | 2026-04-27 12:54:09.792 | 2026-04-27T10:54:09.775Z ERROR 1 --- [Wolfship] [           main] o.s.boot.SpringApplication               : Application run failed
+backend  | 2026-04-27 12:54:09.792 | 
+backend  | 2026-04-27 12:54:09.792 | org.springframework.context.ApplicationContextException: Unable to start web server
+backend  | 2026-04-27 12:54:09.792 | 	at org.springframework.boot.web.server.servlet.context.ServletWebServerApplicationContext.onRefresh(ServletWebServerApplicationContext.java:167) ~[spring-boot-web-server-4.0.2.jar!/:4.0.2]
+backend  | 2026-04-27 12:54:09.792 | 	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:614) ~[spring-context-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:54:09.792 | 	at org.springframework.boot.web.server.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:143) ~[spring-boot-web-server-4.0.2.jar!/:4.0.2]
+backend  | 2026-04-27 12:54:09.792 | 	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:756) ~[spring-boot-4.0.2.jar!/:4.0.2]
+backend  | 2026-04-27 12:54:09.792 | 	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:445) ~[spring-boot-4.0.2.jar!/:4.0.2]
+backend  | 2026-04-27 12:54:09.792 | 	at org.springframework.boot.SpringApplication.run(SpringApplication.java:321) ~[spring-boot-4.0.2.jar!/:4.0.2]
+backend  | 2026-04-27 12:54:09.792 | 	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1365) ~[spring-boot-4.0.2.jar!/:4.0.2]
+backend  | 2026-04-27 12:54:09.792 | 	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1354) ~[spring-boot-4.0.2.jar!/:4.0.2]
+backend  | 2026-04-27 12:54:09.792 | 	at com.example.backend.BackendApplication.main(BackendApplication.java:14) ~[!/:0.0.1-SNAPSHOT]
+backend  | 2026-04-27 12:54:09.792 | 	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(Unknown Source) ~[na:na]
+backend  | 2026-04-27 12:54:09.792 | 	at java.base/java.lang.reflect.Method.invoke(Unknown Source) ~[na:na]
+backend  | 2026-04-27 12:54:09.792 | 	at org.springframework.boot.loader.launch.Launcher.launch(Launcher.java:106) ~[app.jar:0.0.1-SNAPSHOT]
+backend  | 2026-04-27 12:54:09.792 | 	at org.springframework.boot.loader.launch.Launcher.launch(Launcher.java:64) ~[app.jar:0.0.1-SNAPSHOT]
+backend  | 2026-04-27 12:54:09.792 | 	at org.springframework.boot.loader.launch.JarLauncher.main(JarLauncher.java:40) ~[app.jar:0.0.1-SNAPSHOT]
+backend  | 2026-04-27 12:54:09.792 | Caused by: org.springframework.boot.web.server.WebServerException: Unable to start embedded Tomcat
+backend  | 2026-04-27 12:54:09.792 | 	at org.springframework.boot.tomcat.TomcatWebServer.initialize(TomcatWebServer.java:150) ~[spring-boot-tomcat-4.0.2.jar!/:4.0.2]
+backend  | 2026-04-27 12:54:09.792 | 	at org.springframework.boot.tomcat.TomcatWebServer.<init>(TomcatWebServer.java:110) ~[spring-boot-tomcat-4.0.2.jar!/:4.0.2]
+backend  | 2026-04-27 12:54:09.792 | 	at org.springframework.boot.tomcat.servlet.TomcatServletWebServerFactory.getTomcatWebServer(TomcatServletWebServerFactory.java:408) ~[spring-boot-tomcat-4.0.2.jar!/:4.0.2]
+backend  | 2026-04-27 12:54:09.792 | 	at org.springframework.boot.tomcat.servlet.TomcatServletWebServerFactory.getWebServer(TomcatServletWebServerFactory.java:166) ~[spring-boot-tomcat-4.0.2.jar!/:4.0.2]
+backend  | 2026-04-27 12:54:09.792 | 	at org.springframework.boot.web.server.servlet.context.ServletWebServerApplicationContext.createWebServer(ServletWebServerApplicationContext.java:190) ~[spring-boot-web-server-4.0.2.jar!/:4.0.2]
+backend  | 2026-04-27 12:54:09.792 | 	at org.springframework.boot.web.server.servlet.context.ServletWebServerApplicationContext.onRefresh(ServletWebServerApplicationContext.java:164) ~[spring-boot-web-server-4.0.2.jar!/:4.0.2]
+backend  | 2026-04-27 12:54:09.792 | 	... 13 common frames omitted
+backend  | 2026-04-27 12:54:09.792 | Caused by: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'jwtAuthenticationFilter' defined in URL [jar:nested:/app/app.jar/!BOOT-INF/classes/!/com/example/backend/security/jwt/JwtAuthenticationFilter.class]: Unsatisfied dependency expressed through constructor parameter 0: Error creating bean with name 'jwtService': Unsatisfied dependency expressed through field 'expirationMs': Failed to convert value of type 'java.lang.String' to required type 'long'; For input string: ""
+backend  | 2026-04-27 12:54:09.792 | 	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:804) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:54:09.792 | 	at org.springframework.beans.factory.support.ConstructorResolver.autowireConstructor(ConstructorResolver.java:240) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:54:09.792 | 	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.autowireConstructor(AbstractAutowireCapableBeanFactory.java:1382) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:54:09.792 | 	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1221) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:54:09.792 | 	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:565) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:54:09.792 | 	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:525) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:54:09.792 | 	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:333) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:54:09.792 | 	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:371) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:54:09.792 | 	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:331) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:54:09.792 | 	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:201) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:54:09.792 | 	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.getOrderedBeansOfType(ServletContextInitializerBeans.java:231) ~[spring-boot-4.0.2.jar!/:4.0.2]
+backend  | 2026-04-27 12:54:09.792 | 	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.addAsRegistrationBean(ServletContextInitializerBeans.java:185) ~[spring-boot-4.0.2.jar!/:4.0.2]
+backend  | 2026-04-27 12:54:09.792 | 	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.addAsRegistrationBean(ServletContextInitializerBeans.java:180) ~[spring-boot-4.0.2.jar!/:4.0.2]
+backend  | 2026-04-27 12:54:09.792 | 	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.addAdaptableBeans(ServletContextInitializerBeans.java:165) ~[spring-boot-4.0.2.jar!/:4.0.2]
+backend  | 2026-04-27 12:54:09.792 | 	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.<init>(ServletContextInitializerBeans.java:97) ~[spring-boot-4.0.2.jar!/:4.0.2]
+backend  | 2026-04-27 12:54:09.792 | 	at org.springframework.boot.web.context.servlet.WebApplicationContextInitializer.initialize(WebApplicationContextInitializer.java:53) ~[spring-boot-4.0.2.jar!/:4.0.2]
+backend  | 2026-04-27 12:54:09.792 | 	at org.springframework.boot.tomcat.servlet.DeferredServletContainerInitializers.onStartup(DeferredServletContainerInitializers.java:55) ~[spring-boot-tomcat-4.0.2.jar!/:4.0.2]
+backend  | 2026-04-27 12:54:09.792 | 	at org.apache.catalina.core.StandardContext.startInternal(StandardContext.java:4416) ~[tomcat-embed-core-11.0.15.jar!/:na]
+backend  | 2026-04-27 12:54:09.792 | 	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:164) ~[tomcat-embed-core-11.0.15.jar!/:na]
+backend  | 2026-04-27 12:54:09.792 | 	at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1162) ~[tomcat-embed-core-11.0.15.jar!/:na]
+backend  | 2026-04-27 12:54:09.792 | 	at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1158) ~[tomcat-embed-core-11.0.15.jar!/:na]
+backend  | 2026-04-27 12:54:09.792 | 	at java.base/java.util.concurrent.FutureTask.run(Unknown Source) ~[na:na]
+backend  | 2026-04-27 12:54:09.792 | 	at org.apache.tomcat.util.threads.InlineExecutorService.execute(InlineExecutorService.java:81) ~[tomcat-embed-core-11.0.15.jar!/:na]
+backend  | 2026-04-27 12:54:09.792 | 	at java.base/java.util.concurrent.AbstractExecutorService.submit(Unknown Source) ~[na:na]
+backend  | 2026-04-27 12:54:09.792 | 	at org.apache.catalina.core.ContainerBase.startInternal(ContainerBase.java:714) ~[tomcat-embed-core-11.0.15.jar!/:na]
+backend  | 2026-04-27 12:54:09.792 | 	at org.apache.catalina.core.StandardHost.startInternal(StandardHost.java:780) ~[tomcat-embed-core-11.0.15.jar!/:na]
+backend  | 2026-04-27 12:54:09.792 | 	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:164) ~[tomcat-embed-core-11.0.15.jar!/:na]
+backend  | 2026-04-27 12:54:09.792 | 	at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1162) ~[tomcat-embed-core-11.0.15.jar!/:na]
+backend  | 2026-04-27 12:54:09.792 | 	at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1158) ~[tomcat-embed-core-11.0.15.jar!/:na]
+backend  | 2026-04-27 12:54:09.792 | 	at java.base/java.util.concurrent.FutureTask.run(Unknown Source) ~[na:na]
+backend  | 2026-04-27 12:54:09.792 | 	at org.apache.tomcat.util.threads.InlineExecutorService.execute(InlineExecutorService.java:81) ~[tomcat-embed-core-11.0.15.jar!/:na]
+backend  | 2026-04-27 12:54:09.792 | 	at java.base/java.util.concurrent.AbstractExecutorService.submit(Unknown Source) ~[na:na]
+backend  | 2026-04-27 12:54:09.792 | 	at org.apache.catalina.core.ContainerBase.startInternal(ContainerBase.java:714) ~[tomcat-embed-core-11.0.15.jar!/:na]
+backend  | 2026-04-27 12:54:09.792 | 	at org.apache.catalina.core.StandardEngine.startInternal(StandardEngine.java:201) ~[tomcat-embed-core-11.0.15.jar!/:na]
+backend  | 2026-04-27 12:54:09.792 | 	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:164) ~[tomcat-embed-core-11.0.15.jar!/:na]
+backend  | 2026-04-27 12:54:09.792 | 	at org.apache.catalina.core.StandardService.startInternal(StandardService.java:410) ~[tomcat-embed-core-11.0.15.jar!/:na]
+backend  | 2026-04-27 12:54:09.792 | 	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:164) ~[tomcat-embed-core-11.0.15.jar!/:na]
+backend  | 2026-04-27 12:54:09.792 | 	at org.apache.catalina.core.StandardServer.startInternal(StandardServer.java:864) ~[tomcat-embed-core-11.0.15.jar!/:na]
+backend  | 2026-04-27 12:54:09.792 | 	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:164) ~[tomcat-embed-core-11.0.15.jar!/:na]
+backend  | 2026-04-27 12:54:09.792 | 	at org.apache.catalina.startup.Tomcat.start(Tomcat.java:435) ~[tomcat-embed-core-11.0.15.jar!/:na]
+backend  | 2026-04-27 12:54:09.792 | 	at org.springframework.boot.tomcat.TomcatWebServer.initialize(TomcatWebServer.java:131) ~[spring-boot-tomcat-4.0.2.jar!/:4.0.2]
+backend  | 2026-04-27 12:54:09.792 | 	... 18 common frames omitted
+backend  | 2026-04-27 12:54:09.792 | Caused by: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'jwtService': Unsatisfied dependency expressed through field 'expirationMs': Failed to convert value of type 'java.lang.String' to required type 'long'; For input string: ""
+backend  | 2026-04-27 12:54:09.792 | 	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.resolveFieldValue(AutowiredAnnotationBeanPostProcessor.java:766) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:54:09.792 | 	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.inject(AutowiredAnnotationBeanPostProcessor.java:747) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:54:09.792 | 	at org.springframework.beans.factory.annotation.InjectionMetadata.inject(InjectionMetadata.java:146) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:54:09.792 | 	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.postProcessProperties(AutowiredAnnotationBeanPostProcessor.java:492) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:54:09.792 | 	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.populateBean(AbstractAutowireCapableBeanFactory.java:1446) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:54:09.792 | 	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:602) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:54:09.792 | 	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:525) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:54:09.792 | 	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:333) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:54:09.792 | 	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:371) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:54:09.792 | 	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:331) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:54:09.792 | 	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:201) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:54:09.792 | 	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveBean(DefaultListableBeanFactory.java:1225) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:54:09.792 | 	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1704) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:54:09.792 | 	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1651) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:54:09.792 | 	at org.springframework.beans.factory.support.ConstructorResolver.resolveAutowiredArgument(ConstructorResolver.java:912) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:54:09.792 | 	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:791) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:54:09.792 | 	... 58 common frames omitted
+backend  | 2026-04-27 12:54:09.792 | Caused by: org.springframework.beans.TypeMismatchException: Failed to convert value of type 'java.lang.String' to required type 'long'; For input string: ""
+backend  | 2026-04-27 12:54:09.792 | 	at org.springframework.beans.TypeConverterSupport.convertIfNecessary(TypeConverterSupport.java:82) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:54:09.792 | 	at org.springframework.beans.TypeConverterSupport.convertIfNecessary(TypeConverterSupport.java:67) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:54:09.792 | 	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1679) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:54:09.792 | 	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1651) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:54:09.792 | 	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.resolveFieldValue(AutowiredAnnotationBeanPostProcessor.java:763) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:54:09.792 | 	... 73 common frames omitted
+backend  | 2026-04-27 12:54:09.792 | Caused by: java.lang.NumberFormatException: For input string: ""
+backend  | 2026-04-27 12:54:09.792 | 	at java.base/java.lang.NumberFormatException.forInputString(Unknown Source) ~[na:na]
+backend  | 2026-04-27 12:54:09.792 | 	at java.base/java.lang.Long.parseLong(Unknown Source) ~[na:na]
+backend  | 2026-04-27 12:54:09.792 | 	at java.base/java.lang.Long.valueOf(Unknown Source) ~[na:na]
+backend  | 2026-04-27 12:54:09.792 | 	at org.springframework.util.NumberUtils.parseNumber(NumberUtils.java:204) ~[spring-core-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:54:09.792 | 	at org.springframework.beans.propertyeditors.CustomNumberEditor.setAsText(CustomNumberEditor.java:115) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:54:09.792 | 	at org.springframework.beans.TypeConverterDelegate.doConvertTextValue(TypeConverterDelegate.java:434) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:54:09.792 | 	at org.springframework.beans.TypeConverterDelegate.doConvertValue(TypeConverterDelegate.java:407) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:54:09.792 | 	at org.springframework.beans.TypeConverterDelegate.convertIfNecessary(TypeConverterDelegate.java:158) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:54:09.792 | 	at org.springframework.beans.TypeConverterSupport.convertIfNecessary(TypeConverterSupport.java:75) ~[spring-beans-7.0.3.jar!/:7.0.3]
+backend  | 2026-04-27 12:54:09.792 | 	... 77 common frames omitted
+backend  | 2026-04-27 12:54:09.792 | 
+postgres | 2026-04-27 12:54:16.544 | Error: Database is uninitialized and superuser password is not specified.
+postgres | 2026-04-27 12:54:16.544 |        You must specify POSTGRES_PASSWORD to a non-empty value for the
+postgres | 2026-04-27 12:54:16.544 |        superuser. For example, "-e POSTGRES_PASSWORD=password" on "docker run".
+postgres | 2026-04-27 12:54:16.544 | 
+postgres | 2026-04-27 12:54:16.544 |        You may also use "POSTGRES_HOST_AUTH_METHOD=trust" to allow all
+postgres | 2026-04-27 12:54:16.544 |        connections without a password. This is *not* recommended.
+postgres | 2026-04-27 12:54:16.544 | 
+postgres | 2026-04-27 12:54:16.544 |        See PostgreSQL documentation about "trust":
+postgres | 2026-04-27 12:54:16.544 |        https://www.postgresql.org/docs/current/auth-trust.html
+frontend | 2026-04-27 12:54:19.018 | 10:54:19 AM [vite] http proxy error: /api/v1/shipments
+frontend | 2026-04-27 12:54:19.018 | Error: getaddrinfo ENOTFOUND backend
+frontend | 2026-04-27 12:54:19.018 |     at GetAddrInfoReqWrap.onlookupall [as oncomplete] (node:dns:122:26)
+frontend | 2026-04-27 12:54:19.927 | 10:54:19 AM [vite] http proxy error: /api/v1/users
+frontend | 2026-04-27 12:54:19.927 | Error: getaddrinfo ENOTFOUND backend
+frontend | 2026-04-27 12:54:19.927 |     at GetAddrInfoReqWrap.onlookupall [as oncomplete] (node:dns:122:26)
+frontend | 2026-04-27 12:54:22.865 | 10:54:22 AM [vite] http proxy error: /api/v1/shipments
+frontend | 2026-04-27 12:54:22.865 | Error: getaddrinfo ENOTFOUND backend
+frontend | 2026-04-27 12:54:22.865 |     at GetAddrInfoReqWrap.onlookupall [as oncomplete] (node:dns:122:26)
+frontend | 2026-04-27 12:54:23.773 | 10:54:23 AM [vite] http proxy error: /api/v1/users
+frontend | 2026-04-27 12:54:23.773 | Error: getaddrinfo ENOTFOUND backend
+frontend | 2026-04-27 12:54:23.773 |     at GetAddrInfoReqWrap.onlookupall [as oncomplete] (node:dns:122:26)
+postgres | 2026-04-27 12:55:16.826 | Error: Database is uninitialized and superuser password is not specified.
+postgres | 2026-04-27 12:55:16.826 |        You must specify POSTGRES_PASSWORD to a non-empty value for the
+postgres | 2026-04-27 12:55:16.826 |        superuser. For example, "-e POSTGRES_PASSWORD=password" on "docker run".
+postgres | 2026-04-27 12:55:16.826 | 
+postgres | 2026-04-27 12:55:16.826 |        You may also use "POSTGRES_HOST_AUTH_METHOD=trust" to allow all
+postgres | 2026-04-27 12:55:16.826 |        connections without a password. This is *not* recommended.
+postgres | 2026-04-27 12:55:16.826 | 
+postgres | 2026-04-27 12:55:16.826 |        See PostgreSQL documentation about "trust":
+postgres | 2026-04-27 12:55:16.826 |        https://www.postgresql.org/docs/current/auth-trust.html
