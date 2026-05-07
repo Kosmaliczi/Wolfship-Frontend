@@ -1,12 +1,12 @@
 import { SIZE_TO_WEIGHT } from "../../../utils/constants.js";
 
 export const STATUS_CFG = {
-  delivered: { label: "Dostarczona", cls: "bg-emerald-500/10 text-emerald-400 ring-1 ring-emerald-500/20" },
-  transit:   { label: "W drodze",    cls: "bg-stone-500/10 text-slate-300 ring-1 ring-stone-500/30" },
-  pending:   { label: "Utworzona",   cls: "bg-stone-500/10 text-slate-300 ring-1 ring-stone-500/20" },
-  warehouse: { label: "W hubie",     cls: "bg-slate-500/10 text-slate-300 ring-1 ring-slate-500/20" },
-  cancelled: { label: "Anulowana",   cls: "bg-red-500/10 text-red-400 ring-1 ring-red-500/20" },
-  unknown:   { label: "Nieznany",    cls: "bg-slate-800 text-slate-400 ring-1 ring-slate-700" },
+  delivered: { label: "Dostarczona", cls: "badge badge-delivered" },
+  transit:   { label: "W drodze",    cls: "badge badge-transit" },
+  pending:   { label: "Utworzona",   cls: "badge badge-pending" },
+  warehouse: { label: "W hubie",     cls: "badge badge-warning" },
+  cancelled: { label: "Anulowana",   cls: "badge badge-cancelled" },
+  unknown:   { label: "Nieznany",    cls: "badge badge-info" },
 };
 
 const SHIPMENT_STATUS_TO_UI = {

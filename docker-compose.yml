@@ -34,10 +34,10 @@ services:
       MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minioadmin}
       MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-minioadmin}
       MINIO_BUCKET_NAME: ${MINIO_BUCKET_NAME:-wolfship-labels}
-      MAIL_HOST: ${MAIL_HOST:-localhost}
-      MAIL_PORT: ${MAIL_PORT:-1025}
-      MAIL_USERNAME: ${MAIL_USERNAME:-}
-      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+      MAIL_HOST: ${MAIL_HOST:-live.smtp.mailtrap.io}
+      MAIL_PORT: ${MAIL_PORT:-587}
+      MAIL_USERNAME: ${MAIL_USERNAME:-api}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-13de238f8feda458eb8b92ee686a03a0}
     depends_on:
       postgres:
         condition: service_healthy
@@ -49,12 +49,10 @@ services:
       start_period: 20s
 
   frontend:
-    build: ./frontend/react
+    build: ./figma
     container_name: wolfship-frontend
     ports:
       - "5173:5173"
-    environment:
-      VITE_API_PROXY_TARGET: http://wolfship-backend:8080
     depends_on:
       backend:
         condition: service_healthy

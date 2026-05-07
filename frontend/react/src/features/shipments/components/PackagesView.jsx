@@ -1,8 +1,5 @@
-﻿import { memo, useDeferredValue, useMemo, useState } from "react";
-import { Icon } from "@/components/common/Icon";
+import { memo, useDeferredValue, useMemo, useState } from "react";
 import { Badge } from "@/components/common/Badge";
-import { BtnPrimary, BtnGhost, BtnDanger } from "@/components/common/Button";
-import { TextInput, FieldLabel, SelectInput } from "@/components/common/FormControls";
 
 const EMPTY_FORM = {
   senderName: "", senderEmail: "", senderPhone: "", senderStreet: "", senderHouse: "", senderCity: "", senderZip: "",
@@ -10,63 +7,54 @@ const EMPTY_FORM = {
   size: "M",
 };
 
+const COLS = "1.6fr 1.3fr 1.3fr 1fr 80px 110px 100px";
+
+const SizeInfo = { S: "0.5 kg", M: "2 kg", L: "6 kg", XL: "12 kg" };
+
 export const PackagesView = memo(function PackagesView({ packages, onRefresh, onCreate, onCancel, busy, trackingRequest }) {
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("all");
-  const [modal, setModal] = useState(false);
-  const [form, setForm] = useState(EMPTY_FORM);
-  const deferredSearch = useDeferredValue(search);
+  const [modal, setModal]   = useState(false);
+  const [form, setForm]     = useState(EMPTY_FORM);
+  const deferred            = useDeferredValue(search);
 
-  const handleDownloadLabel = async (labelDownloadUrl, trackingNumber) => {
+  const downloadLabel = async (labelDownloadUrl, trackingNumber) => {
     try {
-      const normalizedPath = (() => {
+      const rawPath = (() => {
         if (!labelDownloadUrl) return null;
-
         const apiPrefix = "/api/v1";
-        const absolute = labelDownloadUrl.startsWith("http://") || labelDownloadUrl.startsWith("https://");
-        const rawPath = absolute
-          ? (() => {
-              const parsed = new URL(labelDownloadUrl);
-              return `${parsed.pathname}${parsed.search}${parsed.hash}`;
-            })()
+        if (labelDownloadUrl.startsWith("http://") || labelDownloadUrl.startsWith("https://")) {
+          const parsed = new URL(labelDownloadUrl);
+          const p = `${parsed.pathname}${parsed.search}${parsed.hash}`;
+          return p.startsWith(apiPrefix) ? p.slice(apiPrefix.length) : p;
+        }
+        return labelDownloadUrl.startsWith(apiPrefix)
+          ? labelDownloadUrl.slice(apiPrefix.length)
           : labelDownloadUrl;
-
-        return rawPath.startsWith(apiPrefix)
-          ? rawPath.slice(apiPrefix.length)
-          : rawPath;
       })();
-
-      if (!normalizedPath) {
-        throw new Error("Brak URL etykiety");
-      }
-
-      const response = await trackingRequest(normalizedPath, {
-        method: "GET",
-        responseType: "blob"
-      });
-      
-      // Tworzenie link do pobrania
-      const url = window.URL.createObjectURL(response);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = `${trackingNumber}.pdf`;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
+      if (!rawPath) throw new Error("Brak URL");
+      const blob = await trackingRequest(rawPath, { method: "GET", responseType: "blob" });
+      const url  = window.URL.createObjectURL(blob);
+      const a    = document.createElement("a");
+      a.href = url; a.download = `${trackingNumber}.pdf`;
+      document.body.appendChild(a); a.click();
+      document.body.removeChild(a);
       window.URL.revokeObjectURL(url);
-    } catch (error) {
-      console.error("Błąd podczas pobierania etykiety:", error);
+    } catch (err) {
+      console.error("Label download error:", err);
     }
   };
 
   const filtered = useMemo(() => {
-    const q = deferredSearch.toLowerCase();
+    const q = deferred.toLowerCase();
     return packages.filter((p) => {
-      const okSearch = !q || [p.tracking, p.sender, p.recipient, p.origin, p.destination].some((v) => String(v).toLowerCase().includes(q));
+      const okSearch = !q || [p.tracking, p.sender, p.recipient, p.origin, p.destination].some((v) => String(v ?? "").toLowerCase().includes(q));
       const okFilter = filter === "all" || p.status === filter;
       return okSearch && okFilter;
     });
-  }, [packages, deferredSearch, filter]);
+  }, [packages, deferred, filter]);
+
+  const f = (key) => (e) => setForm((prev) => ({ ...prev, [key]: e.target.value }));
 
   const handleCreate = async () => {
     const payload = {
@@ -86,97 +74,224 @@ export const PackagesView = memo(function PackagesView({ packages, onRefresh, on
     if (ok) { setModal(false); setForm(EMPTY_FORM); }
   };
 
-  const f = (key) => (e) => setForm((p) => ({ ...p, [key]: e.target.value }));
-
   return (
-    <div className="space-y-4 animate-fade-up">
-      <div className="flex flex-wrap items-center gap-3">
-        <div className="relative">
-          <Icon n="search" s={14} cls="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none" />
-          <input className="bg-slate-900 border border-slate-800 text-slate-200 rounded-xl pl-10 pr-4 py-2.5 text-sm placeholder:text-slate-600 focus:outline-none focus:border-stone-500/60 w-72 transition-all" placeholder="Szukaj tracking / nadawca / odbiorca" value={search} onChange={(e) => setSearch(e.target.value)} />
+    <>
+      {/* ── Toolbar ── */}
+      <div style={{
+        display: "flex",
+        gap: 10,
+        alignItems: "center",
+        flexWrap: "wrap",
+        marginBottom: 16,
+        padding: "14px 18px",
+        border: "1px solid var(--wf-w08)",
+        background: "var(--wf-surface)",
+      }}>
+        <input
+          className="input"
+          placeholder="Szukaj: tracking / nadawca / odbiorca..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          style={{ flex: 1, minWidth: 200 }}
+        />
+        <div style={{ position: "relative", display: "inline-flex", minWidth: 180 }}>
+          <select
+            className="select"
+            value={filter}
+            onChange={(e) => setFilter(e.target.value)}
+            style={{ paddingRight: 32 }}
+          >
+            <option value="all">Wszystkie statusy</option>
+            <option value="pending">Utworzone</option>
+            <option value="warehouse">W hubie</option>
+            <option value="transit">W transporcie</option>
+            <option value="delivered">Dostarczone</option>
+            <option value="cancelled">Anulowane</option>
+          </select>
+          <svg style={{ position: "absolute", right: 10, top: "50%", transform: "translateY(-50%)", pointerEvents: "none", color: "var(--wf-w60)" }} width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}><polyline points="6 9 12 15 18 9" /></svg>
         </div>
-        <SelectInput value={filter} onChange={(e) => setFilter(e.target.value)} className="w-48">
-          <option value="all">Wszystkie</option>
-          <option value="pending">Utworzone</option>
-          <option value="warehouse">W hubie</option>
-          <option value="transit">W transporcie</option>
-          <option value="delivered">Dostarczone</option>
-          <option value="cancelled">Anulowane</option>
-        </SelectInput>
-        <BtnGhost onClick={onRefresh} disabled={busy}>Odśwież</BtnGhost>
-        <div className="ml-auto">
-          <BtnPrimary onClick={() => setModal(true)}><Icon n="plus" s={14} />Nowa przesyłka</BtnPrimary>
-        </div>
+        <button className="btn btn-ghost" onClick={onRefresh} disabled={busy} style={{ flexShrink: 0 }}>
+          Odśwież
+        </button>
+        <button className="btn btn-primary" onClick={() => setModal(true)} style={{ flexShrink: 0 }}>
+          + Nowa przesyłka
+        </button>
       </div>
 
-      <div className="bg-slate-900/50 border border-stone-500/40 rounded-2xl overflow-hidden">
-        <div className="grid grid-cols-[1.3fr_1.2fr_1.2fr_1fr_1fr_1fr_120px] px-5 py-3 bg-slate-950/80 border-b border-stone-500/35 text-[10px] font-bold uppercase tracking-[0.08em] text-slate-400">
-          <span>Tracking</span><span>Nadawca</span><span>Odbiorca</span><span>Trasa</span><span>Rozmiar</span><span>Status</span><span>Akcje</span>
+      {/* ── Table ── */}
+      <div className="data-table-wrap">
+        {/* Header */}
+        <div
+          className="data-table-head"
+          style={{ gridTemplateColumns: COLS }}
+        >
+          <span>Tracking</span>
+          <span>Nadawca</span>
+          <span>Odbiorca</span>
+          <span>Trasa</span>
+          <span>Rozmiar</span>
+          <span>Status</span>
+          <span style={{ textAlign: "right" }}>Akcje</span>
         </div>
-        {filtered.map((pkg) => (
-          <div key={pkg.id} className="grid grid-cols-[1.3fr_1.2fr_1.2fr_1fr_1fr_1fr_120px] items-center px-5 py-3 border-b border-stone-500/25 last:border-0 hover:bg-stone-500/10 text-[13px]">
-            <span className="font-mono text-[11px] text-slate-300">{pkg.tracking}</span>
-            <span className="text-slate-200 truncate pr-2">{pkg.sender}</span>
-            <span className="text-slate-400 truncate pr-2">{pkg.recipient}</span>
-            <span className="text-slate-400 text-[12px] truncate">{pkg.origin} → {pkg.destination}</span>
-            <span className="font-mono text-slate-300">{pkg.size}</span>
-            <Badge status={pkg.status} />
-            <div className="flex gap-1.5">
-              <BtnDanger disabled={busy || pkg.status === "cancelled" || pkg.status === "delivered"} onClick={() => onCancel(pkg.tracking)}>
-                <Icon n="trash" s={13} />
-              </BtnDanger>
-              {pkg.raw.labelDownloadUrl && (
-                <button 
-                  onClick={() => handleDownloadLabel(pkg.raw.labelDownloadUrl, pkg.tracking)}
-                  className="inline-flex items-center gap-2 px-2 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 hover:text-slate-100 hover:border-stone-500 transition-colors"
-                  title="Pobierz etykietę"
-                >
-                  <Icon n="download" s={13} />
-                </button>
-              )}
-            </div>
+
+        {filtered.length === 0 ? (
+          <div style={{ padding: "48px 24px", textAlign: "center" }}>
+            <p style={{
+              fontFamily: "var(--f-display)",
+              fontSize: 32,
+              letterSpacing: "0.06em",
+              color: "var(--wf-w35)",
+              marginBottom: 8,
+            }}>BRAK WYNIKÓW</p>
+            <p style={{ fontSize: 13, color: "var(--wf-w35)" }}>
+              {search || filter !== "all" ? "Zmień kryteria wyszukiwania" : "Brak przesyłek — utwórz pierwszą"}
+            </p>
           </div>
-        ))}
+        ) : (
+          filtered.map((pkg) => (
+            <div key={pkg.id} className="data-table-row" style={{ gridTemplateColumns: COLS }}>
+              <span style={{ fontFamily: "var(--f-mono)", fontSize: 12, color: "var(--wf-accent)" }}>
+                {pkg.tracking}
+              </span>
+              <span style={{ fontSize: 13, color: "var(--wf-w80)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                {pkg.sender}
+              </span>
+              <span style={{ fontSize: 13, color: "var(--wf-w60)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                {pkg.recipient}
+              </span>
+              <span style={{ fontSize: 12, color: "var(--wf-w60)" }}>
+                {pkg.origin} → {pkg.destination}
+              </span>
+              <span style={{ fontFamily: "var(--f-mono)", fontSize: 12, color: "var(--wf-w60)" }}>
+                {pkg.size}
+              </span>
+              <Badge status={pkg.status} />
+              <div style={{ display: "flex", gap: 6, justifyContent: "flex-end" }}>
+                <button
+                  className="btn btn-danger btn-small"
+                  disabled={busy || pkg.status === "cancelled" || pkg.status === "delivered"}
+                  onClick={() => onCancel(pkg.tracking)}
+                  title="Anuluj"
+                >
+                  ✕
+                </button>
+                {pkg.raw.labelDownloadUrl && (
+                  <button
+                    className="btn btn-ghost btn-small"
+                    onClick={() => downloadLabel(pkg.raw.labelDownloadUrl, pkg.tracking)}
+                    title="Pobierz etykietę PDF"
+                  >
+                    ↓
+                  </button>
+                )}
+              </div>
+            </div>
+          ))
+        )}
       </div>
 
+      {/* ── Create modal ── */}
       {modal && (
-        <div className="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-5" onClick={() => setModal(false)}>
-          <div className="bg-slate-900 border border-stone-500/40 rounded-2xl w-full max-w-5xl p-7 animate-fade-up" onClick={(e) => e.stopPropagation()}>
-            <div className="flex items-center justify-between mb-6">
-              <h2 className="font-display text-2xl text-slate-100 tracking-wide">NOWA PRZESYŁKA</h2>
-              <BtnGhost onClick={() => setModal(false)} small><Icon n="x" s={14} /></BtnGhost>
-            </div>
-            <div className="grid grid-cols-2 gap-6">
-              {["sender", "receiver"].map((side) => (
-                <div key={side} className="space-y-3">
-                  <p className="text-sm text-slate-300 font-semibold">{side === "sender" ? "Nadawca" : "Odbiorca"}</p>
-                  <div><FieldLabel>Imię i nazwisko</FieldLabel><TextInput value={form[`${side}Name`]} onChange={f(`${side}Name`)} /></div>
-                  <div><FieldLabel>Email</FieldLabel><TextInput value={form[`${side}Email`]} onChange={f(`${side}Email`)} /></div>
-                  <div><FieldLabel>Telefon</FieldLabel><TextInput value={form[`${side}Phone`]} onChange={f(`${side}Phone`)} /></div>
-                  <div className="grid grid-cols-2 gap-3">
-                    <div><FieldLabel>Ulica</FieldLabel><TextInput value={form[`${side}Street`]} onChange={f(`${side}Street`)} /></div>
-                    <div><FieldLabel>Nr domu</FieldLabel><TextInput value={form[`${side}House`]} onChange={f(`${side}House`)} /></div>
-                  </div>
-                  <div className="grid grid-cols-2 gap-3">
-                    <div><FieldLabel>Miasto</FieldLabel><TextInput value={form[`${side}City`]} onChange={f(`${side}City`)} /></div>
-                    <div><FieldLabel>Kod pocztowy</FieldLabel><TextInput value={form[`${side}Zip`]} onChange={f(`${side}Zip`)} /></div>
+        <div className="modal-overlay" onClick={() => setModal(false)}>
+          <div
+            className="modal-box"
+            style={{ maxWidth: 900 }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h2 className="modal-title">Nowa przesyłka</h2>
+
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 32 }}>
+              {(["sender", "receiver"]).map((side) => (
+                <div key={side}>
+                  <p style={{
+                    fontSize: 10, fontWeight: 700, textTransform: "uppercase",
+                    letterSpacing: "0.18em", color: "var(--wf-accent)",
+                    marginBottom: 16, paddingBottom: 10,
+                    borderBottom: "1px solid var(--wf-w08)",
+                  }}>
+                    {side === "sender" ? "Nadawca" : "Odbiorca"}
+                  </p>
+                  <div style={{ display: "grid", gap: 12 }}>
+                    {[
+                      { key: `${side}Name`,   label: "Imię i nazwisko" },
+                      { key: `${side}Email`,  label: "Email" },
+                      { key: `${side}Phone`,  label: "Telefon" },
+                    ].map(({ key, label }) => (
+                      <div key={key}>
+                        <label className="form-label">{label}</label>
+                        <input className="input" value={form[key]} onChange={f(key)} />
+                      </div>
+                    ))}
+                    <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr", gap: 10 }}>
+                      <div>
+                        <label className="form-label">Ulica</label>
+                        <input className="input" value={form[`${side}Street`]} onChange={f(`${side}Street`)} />
+                      </div>
+                      <div>
+                        <label className="form-label">Nr domu</label>
+                        <input className="input" value={form[`${side}House`]} onChange={f(`${side}House`)} />
+                      </div>
+                    </div>
+                    <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr", gap: 10 }}>
+                      <div>
+                        <label className="form-label">Miasto</label>
+                        <input className="input" value={form[`${side}City`]} onChange={f(`${side}City`)} />
+                      </div>
+                      <div>
+                        <label className="form-label">Kod pocztowy</label>
+                        <input className="input" value={form[`${side}Zip`]} onChange={f(`${side}Zip`)} />
+                      </div>
+                    </div>
                   </div>
                 </div>
               ))}
             </div>
-            <div className="mt-5 flex items-center gap-3 border-t border-stone-500/35 pt-4">
-              <FieldLabel>Rozmiar</FieldLabel>
-              <SelectInput value={form.size} onChange={f("size")} className="w-28">
-                {["S", "M", "L", "XL"].map((s) => <option key={s} value={s}>{s}</option>)}
-              </SelectInput>
-              <div className="ml-auto flex gap-2">
-                <BtnGhost onClick={() => setModal(false)}>Anuluj</BtnGhost>
-                <BtnPrimary disabled={busy} onClick={handleCreate}><Icon n="check" s={14} />Wyślij</BtnPrimary>
+
+            {/* Size selector */}
+            <div style={{
+              marginTop: 28, paddingTop: 24,
+              borderTop: "1px solid var(--wf-w08)",
+              display: "flex", gap: 16, alignItems: "center", flexWrap: "wrap",
+            }}>
+              <label className="form-label" style={{ marginBottom: 0 }}>Rozmiar paczki</label>
+              <div style={{ display: "flex", gap: 8 }}>
+                {["S", "M", "L", "XL"].map((sz) => (
+                  <button
+                    key={sz}
+                    type="button"
+                    onClick={() => setForm((p) => ({ ...p, size: sz }))}
+                    style={{
+                      padding: "8px 18px",
+                      border: `1px solid ${form.size === sz ? "var(--wf-accent)" : "var(--wf-w25)"}`,
+                      background: form.size === sz ? "rgba(244,199,77,0.12)" : "transparent",
+                      color: form.size === sz ? "var(--wf-accent)" : "var(--wf-w70)",
+                      cursor: "pointer",
+                      fontSize: 13,
+                      fontWeight: 700,
+                      letterSpacing: "0.06em",
+                      transition: "all 0.18s ease",
+                    }}
+                  >
+                    {sz}
+                    <span style={{ display: "block", fontSize: 9, fontWeight: 400, color: "inherit", opacity: 0.7 }}>
+                      {SizeInfo[sz]}
+                    </span>
+                  </button>
+                ))}
+              </div>
+
+              <div style={{ marginLeft: "auto", display: "flex", gap: 10 }}>
+                <button className="btn btn-ghost" onClick={() => setModal(false)}>
+                  Anuluj
+                </button>
+                <button className="btn btn-primary" disabled={busy} onClick={handleCreate}>
+                  {busy ? "Tworzę..." : "✓ Utwórz przesyłkę"}
+                </button>
               </div>
             </div>
           </div>
         </div>
       )}
-    </div>
+    </>
   );
 });

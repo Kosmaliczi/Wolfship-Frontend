@@ -14,12 +14,7 @@ import { SectionHeader } from "@/components/layout/SectionHeader";
 import favicon96 from "@/assets/favicon-96x96.png";
 
 export function buildWolfshipLayoutProps({ auth, data, navigation, ui }) {
-  return {
-    ...auth,
-    ...data,
-    ...navigation,
-    ...ui,
-  };
+  return { ...auth, ...data, ...navigation, ...ui };
 }
 
 export function WolfshipAppLayout({
@@ -55,8 +50,6 @@ export function WolfshipAppLayout({
   unassignedTasks,
   courier,
   shipments,
-  theme,
-  toggleTheme,
   trackingRequest,
   updateUser,
   users,
@@ -65,30 +58,26 @@ export function WolfshipAppLayout({
   cancelShipment,
 }) {
   return (
-    <div className="theme-shell flex h-screen flex-col overflow-hidden bg-[radial-gradient(circle_at_top,rgba(161,161,170,0.16),transparent_38%),linear-gradient(180deg,#050505_0%,#111111_45%,#050505_100%)] font-sans text-slate-100">
-      <nav className="z-50 shrink-0 border-b border-slate-700/70 bg-slate-950/85">
-        <div className="flex h-16 w-full items-center justify-between gap-4 px-4 md:px-8 xl:px-10">
-          <button type="button" onClick={() => onScrollToSection("home")} className="flex items-center gap-3 text-left">
-            <span className="flex h-13.5 w-13.5 items-center justify-center rounded-2xl border border-slate-400/35 bg-gradient-to-br from-slate-950 to-slate-600/35 shadow-lg shadow-slate-500/20 transition-all">
-              <img src={favicon96} alt="Wolfship" className="h-full w-full object-contain" />
-            </span>
-            <span>
-              <span className="block font-display text-[24px] leading-tight tracking-wider text-slate-100">WOLFSHIP</span>
-              <span className="block text-[8px] font-semibold uppercase tracking-[0.28em] text-slate-300/85">Control Interface</span>
+    <div className="app-shell">
+      {/* ── NAVIGATION ── */}
+      <nav className="nav">
+        <div className="nav-inner">
+          {/* Logo */}
+          <button type="button" onClick={() => onScrollToSection("home")} className="logo">
+            <img src={favicon96} alt="Wolfship" />
+            <span className="brand">
+              <span className="name">WOLFSHIP</span>
+              <span className="tag">Logistics Platform</span>
             </span>
           </button>
 
-          <div className="hidden items-center gap-1 rounded-2xl border border-slate-700/70 bg-slate-950/65 p-1 md:flex">
+          {/* Primary nav links */}
+          <div className="nav-actions">
             <button
               type="button"
               onClick={() => onScrollToSection("home")}
-              className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-[13px] font-semibold transition-transform duration-200 hover:-translate-y-0.5 ${
-                activeSection === "home"
-                  ? "bg-slate-500/20 text-slate-100"
-                  : "text-slate-300"
-              }`}
+              className={`nav-item${activeSection === "home" ? " nav-item-active" : ""}`}
             >
-              <Icon n="dashboard" s={14} cls={activeSection === "home" ? "text-slate-200" : "text-slate-500"} />
               Start
             </button>
             {navItems.map((item) => (
@@ -96,25 +85,27 @@ export function WolfshipAppLayout({
                 key={item.id}
                 type="button"
                 onClick={() => onScrollToSection(item.id)}
-                className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-[13px] font-semibold transition-transform duration-200 hover:-translate-y-0.5 ${
-                  activeSection === item.id
-                    ? "bg-slate-500/20 text-slate-100"
-                    : "text-slate-300"
-                }`}
+                className={`nav-item${activeSection === item.id ? " nav-item-active" : ""}`}
               >
-                <Icon n={item.icon} s={14} cls={activeSection === item.id ? "text-slate-200" : "text-slate-500"} />
                 {item.label}
               </button>
             ))}
           </div>
 
-          <div className="flex items-center gap-2">
-            <BtnGhost onClick={toggleTheme}>
-              <Icon n={theme === "dark" ? "sun" : "moon"} s={14} />
-              {theme === "dark" ? "Tryb jasny" : "Tryb ciemny"}
-            </BtnGhost>
+          {/* Auth actions */}
+          <div className="nav-actions">
             {auth ? (
-              <BtnGhost onClick={logout}>Wyloguj</BtnGhost>
+              <>
+                <button
+                  type="button"
+                  onClick={() => onScrollToSection("account")}
+                  className={`nav-item${activeSection === "account" ? " nav-item-active" : ""}`}
+                  style={{ color: "var(--wf-w60)", fontSize: 11 }}
+                >
+                  {auth.email}
+                </button>
+                <BtnGhost onClick={logout}>Wyloguj</BtnGhost>
+              </>
             ) : (
               <BtnGhost onClick={onGoToAuth}>Zaloguj się</BtnGhost>
             )}
@@ -122,116 +113,148 @@ export function WolfshipAppLayout({
         </div>
       </nav>
 
-      <main className="flex-1 overflow-y-auto">
-        <div className="w-full px-4 py-8 pb-20 md:px-8 xl:px-10">
-          {displayMsg && (
-            <div className={`rounded-2xl border px-4 py-3 text-sm shadow-lg ${
-              displayMsg.includes("zmienione")
-                ? "border-emerald-500/20 bg-emerald-500/10 text-emerald-300"
-                : "border-red-500/20 bg-red-500/10 text-red-300"
-            }`}>
-              <div className="flex items-start gap-2">
-                <Icon n="info" s={14} cls="mt-0.5" />
-                <span>{displayMsg}</span>
-              </div>
+      {/* ── MAIN CONTENT ── */}
+      <main>
+        {/* Global message banner */}
+        {displayMsg && (
+          <div className="app-container" style={{ paddingTop: 20 }}>
+            <div className={`display-msg${displayMsg.toLowerCase().includes("błąd") || displayMsg.toLowerCase().includes("nie") ? " error" : " success"}`}>
+              <Icon n="info" s={14} cls="icon-muted" />
+              <span style={{ fontSize: 13 }}>{displayMsg}</span>
             </div>
-          )}
+          </div>
+        )}
 
-          {activeSection === "home" && <HomeView isAdmin={isAdmin} />}
+        {/* HOME */}
+        {activeSection === "home" && (
+          <HomeView isAdmin={isAdmin} onNavigate={onScrollToSection} isAuth={!!auth} />
+        )}
 
-          {auth && activeSection === "dashboard" && (
-            <section className="space-y-6">
-              <SectionHeader
-                eyebrow="Widok operacyjny"
-                title={PAGE_TITLES.dashboard}
-                description="Centralny wglad w kondycje procesu operacyjnego oraz kluczowe wskazniki systemowe."
-              />
-              <DashboardView packages={shipments} />
-            </section>
-          )}
+        {/* DASHBOARD */}
+        {auth && activeSection === "dashboard" && (
+          <div className="app-container" style={{ paddingTop: 40, paddingBottom: 60 }}>
+            <SectionHeader
+              eyebrow="Widok operacyjny"
+              title={PAGE_TITLES.dashboard}
+              description="Centralny wgląd w kondycję procesu operacyjnego oraz kluczowe wskaźniki systemowe."
+            />
+            <DashboardView packages={shipments} />
+          </div>
+        )}
 
-          {auth && activeSection === "packages" && (
-            <section className="space-y-6">
-              <SectionHeader
-                eyebrow="Operacje"
-                title={PAGE_TITLES.packages}
-                description="Rejestracja i obsluga przesylek w jednolitym, kontrolowanym przebiegu pracy."
-              />
-              <PackagesView packages={shipments} onRefresh={loadShipments} onCreate={createShipment} onCancel={cancelShipment} busy={busy} trackingRequest={trackingRequest} />
-            </section>
-          )}
+        {/* PACKAGES */}
+        {auth && activeSection === "packages" && (
+          <div className="app-container" style={{ paddingTop: 40, paddingBottom: 60 }}>
+            <SectionHeader
+              eyebrow="Operacje"
+              title={PAGE_TITLES.packages}
+              description="Rejestracja i obsługa przesyłek w jednolitym, kontrolowanym przebiegu pracy."
+            />
+            <PackagesView
+              packages={shipments}
+              onRefresh={loadShipments}
+              onCreate={createShipment}
+              onCancel={cancelShipment}
+              busy={busy}
+              trackingRequest={trackingRequest}
+            />
+          </div>
+        )}
 
-          {auth && activeSection === "operations" && (
-            <section className="space-y-6">
-              <SectionHeader
-                eyebrow="Wykonanie zadań"
-                title={PAGE_TITLES.operations}
-                description="Obsługa endpointów operacyjnych: skanowanie, zadania oraz zarządzanie kurierami."
-              />
-              <OperationsView
-                isAdmin={isAdmin}
-                isCourier={isCourier}
-                busy={operationsBusy}
-                myTasks={myTasks}
-                unassignedTasks={unassignedTasks}
-                courier={courier}
-                onLoadMyTasks={loadMyTasks}
-                onLoadUnassignedTasks={loadUnassignedTasks}
-                onScanShipment={scanShipment}
-                onAssignCourier={assignCourier}
-                onGetCourierById={getCourierById}
-              />
-              {operationsError && (
-                <p className="text-sm text-red-300">{operationsError}</p>
-              )}
-            </section>
-          )}
+        {/* OPERATIONS */}
+        {auth && activeSection === "operations" && (
+          <div className="app-container" style={{ paddingTop: 40, paddingBottom: 60 }}>
+            <SectionHeader
+              eyebrow="Wykonanie zadań"
+              title={PAGE_TITLES.operations}
+              description="Obsługa endpointów operacyjnych: skanowanie, zadania oraz zarządzanie kurierami."
+            />
+            <OperationsView
+              isAdmin={isAdmin}
+              isCourier={isCourier}
+              busy={operationsBusy}
+              myTasks={myTasks}
+              unassignedTasks={unassignedTasks}
+              courier={courier}
+              onLoadMyTasks={loadMyTasks}
+              onLoadUnassignedTasks={loadUnassignedTasks}
+              onScanShipment={scanShipment}
+              onAssignCourier={assignCourier}
+              onGetCourierById={getCourierById}
+            />
+            {operationsError && (
+              <p style={{ color: "var(--wf-err)", marginTop: 12, fontSize: 13 }}>{operationsError}</p>
+            )}
+          </div>
+        )}
 
-          {activeSection === "tracking" && (
-            <section className="space-y-6">
-              <SectionHeader
-                eyebrow="Ścieżka dostawy"
-                title={PAGE_TITLES.tracking}
-                description="Sledzenie statusu i trasy przesylek bez opuszczania glownego panelu operacyjnego."
-              />
-              <TrackingView request={trackingRequest} />
-            </section>
-          )}
+        {/* TRACKING */}
+        {activeSection === "tracking" && (
+          <div className="app-container" style={{ paddingTop: 40, paddingBottom: 60 }}>
+            <SectionHeader
+              eyebrow="Ścieżka dostawy"
+              title={PAGE_TITLES.tracking}
+              description="Śledzenie statusu i trasy przesyłek bez opuszczania głównego panelu operacyjnego."
+            />
+            <TrackingView request={trackingRequest} />
+          </div>
+        )}
 
-          {auth && isAdmin && activeSection === "users" && (
-            <section className="space-y-6">
-              <SectionHeader
-                eyebrow="Panel admina"
-                title={PAGE_TITLES.users}
-                description="Zarzadzanie kontami i uprawnieniami zgodnie z polityka dostepu organizacji."
-              />
-              <UsersView users={users} onRefresh={loadUsers} onCreate={createUser} onUpdate={updateUser} onDelete={deleteUser} onGetById={getUserById} busy={busy} />
-            </section>
-          )}
+        {/* USERS */}
+        {auth && isAdmin && activeSection === "users" && (
+          <div className="app-container" style={{ paddingTop: 40, paddingBottom: 60 }}>
+            <SectionHeader
+              eyebrow="Panel admina"
+              title={PAGE_TITLES.users}
+              description="Zarządzanie kontami i uprawnieniami zgodnie z polityką dostępu organizacji."
+            />
+            <UsersView
+              users={users}
+              onRefresh={loadUsers}
+              onCreate={createUser}
+              onUpdate={updateUser}
+              onDelete={deleteUser}
+              onGetById={getUserById}
+              busy={busy}
+            />
+          </div>
+        )}
 
-          {auth && activeSection === "account" && (
-            <section className="space-y-6">
-              <SectionHeader
-                eyebrow="Ustawienia"
-                title={PAGE_TITLES.account}
-                description="Konfiguracja zabezpieczen i danych konta w wydzielonym obszarze ustawien."
-              />
-              <AccountView me={auth} onChangePassword={handleChangePassword} busy={busy} />
-            </section>
-          )}
+        {/* ACCOUNT */}
+        {auth && activeSection === "account" && (
+          <div className="app-container" style={{ paddingTop: 40, paddingBottom: 60 }}>
+            <SectionHeader
+              eyebrow="Ustawienia"
+              title={PAGE_TITLES.account}
+              description="Konfiguracja zabezpieczeń i danych konta w wydzielonym obszarze ustawień."
+            />
+            <AccountView me={auth} onChangePassword={handleChangePassword} busy={busy} />
+          </div>
+        )}
 
-          {!auth && activeSection === "auth" && (
-            <section className="space-y-6">
-              <SectionHeader
-                eyebrow="Autoryzacja"
-                title={PAGE_TITLES.auth}
-                description="Zaloguj się lub zarejestruj, aby uzyskać dostęp do funkcji wymagających konta."
-              />
-              <AuthPanel mode={authMode} setMode={onAuthModeChange} onLogin={login} onRegister={register} loading={authBusy} error={authError} />
-            </section>
-          )}
-        </div>
+        {/* AUTH */}
+        {!auth && activeSection === "auth" && (
+          <div className="app-container" style={{ paddingTop: 40, paddingBottom: 60 }}>
+            <AuthPanel
+              mode={authMode}
+              setMode={onAuthModeChange}
+              onLogin={login}
+              onRegister={register}
+              loading={authBusy}
+              error={authError}
+            />
+          </div>
+        )}
       </main>
+
+      {/* ── FOOTER ── */}
+      <footer className="app-footer">
+        <span className="footer-text">© 2026 Wolfship — Logistics Platform</span>
+        <div style={{ display: "flex", gap: 24, alignItems: "center" }}>
+          <span className="footer-text">Tracking / Shipments / Operations</span>
+        </div>
+        <span className="footer-text" style={{ fontFamily: "var(--f-mono)" }}>v1.0.0</span>
+      </footer>
     </div>
   );
 }

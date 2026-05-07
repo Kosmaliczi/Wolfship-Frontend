@@ -7,7 +7,7 @@ export function BtnPrimary({ children, onClick, disabled }) {
   onClick={onClick} 
   className={`${UI_BUTTON_PRIMARY} ${UI_BUTTON_PRIMARY_HOVER}`}
 >
-  <span className="relative z-10 flex items-center gap-2">
+  <span className="btn-content">
     {children}
   </span>
 </button>
@@ -16,8 +16,8 @@ export function BtnPrimary({ children, onClick, disabled }) {
 
 export function BtnGhost({ children, onClick, small, disabled }) {
   return (
-    <button disabled={disabled} onClick={onClick} className={`${UI_BUTTON_GHOST} ${small ? "px-2 py-2 text-[12px]" : "px-4 py-2.5 text-[13px]"}`}>
-      {children}
+    <button disabled={disabled} onClick={onClick} className={`${UI_BUTTON_GHOST} ${small ? 'btn-small' : ''}`}>
+      <span className="btn-content">{children}</span>
     </button>
   );
 }

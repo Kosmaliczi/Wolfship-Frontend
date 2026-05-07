@@ -33,7 +33,7 @@ export function SelectInput({ children, className = "", ...props }) {
       >
         {themedChildren}
       </select>
-      <Icon n="chevronDown" s={14} cls="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 transition-colors peer-hover:text-slate-300 peer-focus:text-slate-300" />
+      <Icon n="chevronDown" s={14} cls="select-icon icon-muted" />
     </div>
   );
 }

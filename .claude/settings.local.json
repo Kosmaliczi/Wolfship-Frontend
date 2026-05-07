@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node -e \"const fs = require\\('fs'\\); const files = ['src/components/layout/WolfshipAppLayout.jsx','src/features/home/components/HomeView.jsx','src/features/dashboard/components/DashboardView.jsx','src/features/shipments/components/TrackingView.jsx','src/features/shipments/components/PackagesView.jsx','src/features/operations/components/OperationsView.jsx','src/features/users/components/UsersView.jsx','src/features/auth/components/AuthPanel.jsx','src/features/account/components/AccountView.jsx']; files.forEach\\(f => { try { const c = fs.readFileSync\\(f,'utf8'\\); const lines = c.split\\('\\\\n'\\).length; console.log\\(f.split\\('/'\\).pop\\(\\) + ': ' + lines + ' lines OK'\\); } catch\\(e\\) { console.log\\('ERROR: ' + f + ' - ' + e.message\\); }}\\)\")",
+      "Bash(npm run *)",
+      "Bash(Get-ChildItem -Path \"c:\\\\Users\\\\Mateusz\\\\Desktop\\\\Wolfship-master\\\\figma\\\\src\\\\app\\\\components\\\\\" -Force)"
+    ]
+  }
+}

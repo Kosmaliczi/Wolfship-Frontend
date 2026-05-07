@@ -45,5 +45,5 @@ test('falls back to unknown status and defaults', () => {
 
 test('status config exposes labels and classes', () => {
   assert.equal(STATUS_CFG.delivered.label, 'Dostarczona');
-  assert.match(STATUS_CFG.cancelled.cls, /bg-red-500/);
+  assert.match(STATUS_CFG.cancelled.cls, /badge-cancelled/);
 });

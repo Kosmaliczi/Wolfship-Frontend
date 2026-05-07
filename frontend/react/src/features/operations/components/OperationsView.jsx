@@ -1,15 +1,37 @@
 import { memo, useState } from "react";
-import { BtnGhost, BtnPrimary } from "@/components/common/Button";
-import { FieldLabel, SelectInput, TextInput } from "@/components/common/FormControls";
-import { Icon } from "@/components/common/Icon";
 
-const EMPTY_ASSIGN = {
-  userId: "",
-  courierType: "ZONE_COURIER",
-  zoneId: "",
-  sourceHubId: "",
-  targetHubId: "",
+const TASK_STATUS_DOT = {
+  PENDING:     { color: "var(--wf-accent)",  label: "Oczekuje" },
+  IN_PROGRESS: { color: "#3b82f6",            label: "W toku" },
+  COMPLETED:   { color: "#22c55e",            label: "Ukończone" },
+  FAILED:      { color: "#ef4444",            label: "Nieudane" },
 };
+
+const TASK_TYPE_LABEL = { PICKUP: "Odbiór", DELIVERY: "Dostawa" };
+
+function TaskCard({ task }) {
+  const st = TASK_STATUS_DOT[task.taskStatus] ?? { color: "var(--wf-w35)", label: task.taskStatus };
+  const borderColor = st.color;
+
+  return (
+    <div
+      className="task-card"
+      style={{ borderLeftColor: borderColor }}
+    >
+      <p className="task-id">{task.id}</p>
+      <p className="task-tracking">{task.trackingNumber || "—"}</p>
+      <div className="task-meta">
+        <span style={{ color: st.color, fontWeight: 700 }}>
+          ● {st.label}
+        </span>
+        <span>{TASK_TYPE_LABEL[task.taskType] ?? task.taskType}</span>
+        {task.sequenceOrder != null && (
+          <span style={{ fontFamily: "var(--f-mono)" }}>#{task.sequenceOrder}</span>
+        )}
+      </div>
+    </div>
+  );
+}
 
 export const OperationsView = memo(function OperationsView({
   isAdmin,
@@ -25,9 +47,12 @@ export const OperationsView = memo(function OperationsView({
   onGetCourierById,
 }) {
   const [trackingNumber, setTrackingNumber] = useState("");
-  const [shipmentId, setShipmentId] = useState("");
+  const [shipmentId, setShipmentId]         = useState("");
   const [courierIdLookup, setCourierIdLookup] = useState("");
-  const [assignForm, setAssignForm] = useState(EMPTY_ASSIGN);
+  const [assignForm, setAssignForm] = useState({
+    userId: "", courierType: "LOCAL",
+    zoneId: "", sourceHubId: "", targetHubId: "",
+  });
 
   const submitScan = async () => {
     await onScanShipment({
@@ -38,120 +63,208 @@ export const OperationsView = memo(function OperationsView({
 
   const submitAssign = async () => {
     await onAssignCourier({
-      userId: assignForm.userId.trim(),
+      userId:      assignForm.userId.trim(),
       courierType: assignForm.courierType,
-      zoneId: assignForm.zoneId.trim() || undefined,
+      zoneId:      assignForm.zoneId.trim()      || undefined,
       sourceHubId: assignForm.sourceHubId.trim() || undefined,
       targetHubId: assignForm.targetHubId.trim() || undefined,
     });
   };
 
-  const submitCourierLookup = async () => {
-    if (!courierIdLookup.trim()) return;
-    await onGetCourierById(courierIdLookup.trim());
-  };
+  const af = (key) => (e) => setAssignForm((p) => ({ ...p, [key]: e.target.value }));
 
   return (
-    <div className="space-y-6 animate-fade-up">
-      <div className="grid gap-6 xl:grid-cols-2">
-        <div className="space-y-3 rounded-2xl border border-stone-500/40 bg-slate-900/50 p-5">
-          <h3 className="font-display text-xl text-slate-100">Skanowanie przesyłki</h3>
-          <div>
-            <FieldLabel>Tracking number</FieldLabel>
-            <TextInput value={trackingNumber} onChange={(e) => setTrackingNumber(e.target.value)} placeholder="np. WLF-20260331-XXXX" />
+    <div style={{ display: "grid", gap: 20 }}>
+      {/* ── Top row: Scan + Courier lookup ── */}
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+        {/* Scan */}
+        <div style={{ border: "1px solid var(--wf-w08)", background: "var(--wf-surface)", padding: "24px 24px 20px" }}>
+          <p style={{ fontFamily: "var(--f-display)", fontSize: 24, letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--wf-w100)", marginBottom: 18 }}>
+            Skanowanie
+          </p>
+          <div style={{ display: "grid", gap: 12 }}>
+            <div>
+              <label className="form-label">Tracking number</label>
+              <input
+                className="input"
+                value={trackingNumber}
+                onChange={(e) => setTrackingNumber(e.target.value)}
+                placeholder="WLF-YYYYMMDD-XXXXXXXX"
+                style={{ fontFamily: "var(--f-mono)" }}
+              />
+            </div>
+            <div>
+              <label className="form-label">ID przesyłki (opcjonalnie)</label>
+              <input
+                className="input"
+                value={shipmentId}
+                onChange={(e) => setShipmentId(e.target.value)}
+                placeholder="UUID przesyłki"
+                style={{ fontFamily: "var(--f-mono)", fontSize: 13 }}
+              />
+            </div>
           </div>
-          <div>
-            <FieldLabel>ID przesyłki (opcjonalnie)</FieldLabel>
-            <TextInput value={shipmentId} onChange={(e) => setShipmentId(e.target.value)} placeholder="UUID przesyłki" />
-          </div>
-          <div className="flex gap-2">
-            <BtnPrimary disabled={busy || (!trackingNumber.trim() && !shipmentId.trim())} onClick={submitScan}>
-              <Icon n="check" s={14} />Skanuj
-            </BtnPrimary>
+          <div style={{ display: "flex", gap: 10, marginTop: 16 }}>
+            <button
+              className="btn btn-primary"
+              disabled={busy || (!trackingNumber.trim() && !shipmentId.trim())}
+              onClick={submitScan}
+            >
+              ✓ Skanuj
+            </button>
             {isCourier && (
-              <BtnGhost disabled={busy} onClick={onLoadMyTasks}>Moje zadania</BtnGhost>
+              <button className="btn btn-ghost" disabled={busy} onClick={onLoadMyTasks}>
+                Moje zadania
+              </button>
             )}
           </div>
         </div>
 
-        <div className="space-y-3 rounded-2xl border border-stone-500/40 bg-slate-900/50 p-5">
-          <h3 className="font-display text-xl text-slate-100">Pobieranie kuriera</h3>
+        {/* Courier lookup */}
+        <div style={{ border: "1px solid var(--wf-w08)", background: "var(--wf-surface)", padding: "24px 24px 20px" }}>
+          <p style={{ fontFamily: "var(--f-display)", fontSize: 24, letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--wf-w100)", marginBottom: 18 }}>
+            Kurier
+          </p>
           <div>
-            <FieldLabel>ID kuriera</FieldLabel>
-            <TextInput value={courierIdLookup} onChange={(e) => setCourierIdLookup(e.target.value)} placeholder="UUID kuriera" />
+            <label className="form-label">ID kuriera</label>
+            <input
+              className="input"
+              value={courierIdLookup}
+              onChange={(e) => setCourierIdLookup(e.target.value)}
+              placeholder="UUID kuriera"
+              style={{ fontFamily: "var(--f-mono)", fontSize: 13 }}
+            />
           </div>
-          <div className="flex gap-2">
-            <BtnPrimary disabled={busy || !courierIdLookup.trim()} onClick={submitCourierLookup}>
-              <Icon n="search" s={14} />Pobierz kuriera
-            </BtnPrimary>
+          <div style={{ display: "flex", gap: 10, marginTop: 12 }}>
+            <button
+              className="btn btn-primary"
+              disabled={busy || !courierIdLookup.trim()}
+              onClick={() => onGetCourierById(courierIdLookup.trim())}
+            >
+              Pobierz
+            </button>
             {isAdmin && (
-              <BtnGhost disabled={busy} onClick={onLoadUnassignedTasks}>Nieprzypisane zadania</BtnGhost>
+              <button className="btn btn-ghost" disabled={busy} onClick={onLoadUnassignedTasks}>
+                Nieprzypisane
+              </button>
             )}
           </div>
+
           {courier && (
-            <pre className="overflow-x-auto rounded-xl border border-stone-500/35 bg-slate-950/70 p-3 text-xs text-slate-200">
-              {JSON.stringify(courier, null, 2)}
-            </pre>
+            <div style={{
+              marginTop: 14,
+              padding: "12px 14px",
+              background: "rgba(0,0,0,0.3)",
+              border: "1px solid var(--wf-w08)",
+              fontSize: 12,
+              fontFamily: "var(--f-mono)",
+              color: "var(--wf-w60)",
+              overflowX: "auto",
+              maxHeight: 160,
+              overflowY: "auto",
+            }}>
+              <div style={{ marginBottom: 8, fontSize: 9, textTransform: "uppercase", letterSpacing: "0.14em", color: "var(--wf-w35)" }}>
+                Dane kuriera
+              </div>
+              <div>ID: <span style={{ color: "var(--wf-accent)" }}>{courier.id}</span></div>
+              <div>Typ: <span style={{ color: "var(--wf-w80)" }}>{courier.courierType}</span></div>
+              <div>Aktywny: <span style={{ color: courier.active ? "#86efac" : "#fca5a5" }}>{courier.active ? "TAK" : "NIE"}</span></div>
+            </div>
           )}
         </div>
       </div>
 
+      {/* ── Assign courier (admin only) ── */}
       {isAdmin && (
-        <div className="space-y-3 rounded-2xl border border-stone-500/40 bg-slate-900/50 p-5">
-          <h3 className="font-display text-xl text-slate-100">Przypisanie kuriera</h3>
-          <div className="grid gap-3 md:grid-cols-2">
+        <div style={{ border: "1px solid var(--wf-w08)", background: "var(--wf-surface)", padding: "24px" }}>
+          <p style={{
+            fontFamily: "var(--f-display)", fontSize: 24, letterSpacing: "0.06em",
+            textTransform: "uppercase", color: "var(--wf-w100)", marginBottom: 20,
+          }}>
+            Przypisanie kuriera
+          </p>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 14 }}>
             <div>
-              <FieldLabel>User ID</FieldLabel>
-              <TextInput value={assignForm.userId} onChange={(e) => setAssignForm((p) => ({ ...p, userId: e.target.value }))} placeholder="UUID użytkownika" />
+              <label className="form-label">User ID *</label>
+              <input className="input" value={assignForm.userId} onChange={af("userId")} placeholder="UUID użytkownika" style={{ fontFamily: "var(--f-mono)", fontSize: 13 }} />
             </div>
             <div>
-              <FieldLabel>Typ kuriera</FieldLabel>
-              <SelectInput value={assignForm.courierType} onChange={(e) => setAssignForm((p) => ({ ...p, courierType: e.target.value }))} className="w-full">
-                <option value="ZONE_COURIER">ZONE_COURIER</option>
-                <option value="LINE_HAUL_COURIER">LINE_HAUL_COURIER</option>
-              </SelectInput>
+              <label className="form-label">Typ kuriera</label>
+              <div style={{ position: "relative", display: "flex" }}>
+                <select className="select" value={assignForm.courierType} onChange={af("courierType")} style={{ paddingRight: 32, flex: 1 }}>
+                  <option value="LOCAL">LOCAL</option>
+                  <option value="INTERCITY">INTERCITY</option>
+                  <option value="INTERNATIONAL">INTERNATIONAL</option>
+                </select>
+                <svg style={{ position: "absolute", right: 10, top: "50%", transform: "translateY(-50%)", pointerEvents: "none", color: "var(--wf-w60)" }} width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}><polyline points="6 9 12 15 18 9" /></svg>
+              </div>
             </div>
             <div>
-              <FieldLabel>Zone ID</FieldLabel>
-              <TextInput value={assignForm.zoneId} onChange={(e) => setAssignForm((p) => ({ ...p, zoneId: e.target.value }))} placeholder="UUID strefy" />
+              <label className="form-label">Zone ID</label>
+              <input className="input" value={assignForm.zoneId} onChange={af("zoneId")} placeholder="UUID strefy" style={{ fontFamily: "var(--f-mono)", fontSize: 13 }} />
             </div>
             <div>
-              <FieldLabel>Source Hub ID</FieldLabel>
-              <TextInput value={assignForm.sourceHubId} onChange={(e) => setAssignForm((p) => ({ ...p, sourceHubId: e.target.value }))} placeholder="UUID source hub" />
+              <label className="form-label">Source Hub ID</label>
+              <input className="input" value={assignForm.sourceHubId} onChange={af("sourceHubId")} placeholder="UUID source hub" style={{ fontFamily: "var(--f-mono)", fontSize: 13 }} />
             </div>
             <div>
-              <FieldLabel>Target Hub ID</FieldLabel>
-              <TextInput value={assignForm.targetHubId} onChange={(e) => setAssignForm((p) => ({ ...p, targetHubId: e.target.value }))} placeholder="UUID target hub" />
+              <label className="form-label">Target Hub ID</label>
+              <input className="input" value={assignForm.targetHubId} onChange={af("targetHubId")} placeholder="UUID target hub" style={{ fontFamily: "var(--f-mono)", fontSize: 13 }} />
             </div>
           </div>
-          <BtnPrimary disabled={busy || !assignForm.userId.trim()} onClick={submitAssign}>
-            <Icon n="plus" s={14} />Przypisz kuriera
-          </BtnPrimary>
+          <div style={{ marginTop: 18 }}>
+            <button
+              className="btn btn-primary"
+              disabled={busy || !assignForm.userId.trim()}
+              onClick={submitAssign}
+            >
+              + Przypisz kuriera
+            </button>
+          </div>
         </div>
       )}
 
-      <div className="grid gap-6 xl:grid-cols-2">
-        <div className="rounded-2xl border border-stone-500/40 bg-slate-900/50 p-5">
-          <h3 className="mb-3 font-display text-xl text-slate-100">Moje zadania</h3>
-          <div className="space-y-2 text-sm text-slate-300">
-            {myTasks.length ? myTasks.map((task) => (
-              <div key={task.id} className="rounded-xl border border-stone-500/30 bg-slate-950/70 px-3 py-2">
-                <div className="font-mono text-xs text-slate-400">{task.id}</div>
-                <div>{task.trackingNumber || "-"} | {task.taskType} | {task.taskStatus}</div>
-              </div>
-            )) : <p className="text-slate-400">Brak danych</p>}
+      {/* ── Task lists ── */}
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+        {/* My tasks */}
+        <div style={{ border: "1px solid var(--wf-w08)", background: "var(--wf-surface)", padding: "20px 20px 16px" }}>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 16 }}>
+            <p style={{ fontFamily: "var(--f-display)", fontSize: 22, letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--wf-w100)" }}>
+              Moje zadania
+            </p>
+            <span style={{ fontFamily: "var(--f-mono)", fontSize: 11, color: "var(--wf-w35)" }}>
+              {myTasks.length}
+            </span>
+          </div>
+          <div style={{ display: "grid", gap: 8 }}>
+            {myTasks.length ? (
+              myTasks.map((task) => <TaskCard key={task.id} task={task} />)
+            ) : (
+              <p style={{ fontSize: 13, color: "var(--wf-w35)", padding: "16px 0" }}>
+                Brak zadań
+              </p>
+            )}
           </div>
         </div>
 
-        <div className="rounded-2xl border border-stone-500/40 bg-slate-900/50 p-5">
-          <h3 className="mb-3 font-display text-xl text-slate-100">Nieprzypisane zadania</h3>
-          <div className="space-y-2 text-sm text-slate-300">
-            {unassignedTasks.length ? unassignedTasks.map((task) => (
-              <div key={task.id} className="rounded-xl border border-stone-500/30 bg-slate-950/70 px-3 py-2">
-                <div className="font-mono text-xs text-slate-400">{task.id}</div>
-                <div>{task.trackingNumber || "-"} | {task.taskType} | {task.taskStatus}</div>
-              </div>
-            )) : <p className="text-slate-400">Brak danych</p>}
+        {/* Unassigned tasks */}
+        <div style={{ border: "1px solid var(--wf-w08)", background: "var(--wf-surface)", padding: "20px 20px 16px" }}>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 16 }}>
+            <p style={{ fontFamily: "var(--f-display)", fontSize: 22, letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--wf-w100)" }}>
+              Nieprzypisane
+            </p>
+            <span style={{ fontFamily: "var(--f-mono)", fontSize: 11, color: "var(--wf-w35)" }}>
+              {unassignedTasks.length}
+            </span>
+          </div>
+          <div style={{ display: "grid", gap: 8 }}>
+            {unassignedTasks.length ? (
+              unassignedTasks.map((task) => <TaskCard key={task.id} task={task} />)
+            ) : (
+              <p style={{ fontSize: 13, color: "var(--wf-w35)", padding: "16px 0" }}>
+                Brak nieprzypisanych zadań
+              </p>
+            )}
           </div>
         </div>
       </div>

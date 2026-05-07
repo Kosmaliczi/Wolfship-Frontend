@@ -21,7 +21,7 @@ const PATHS = {
 
 export const Icon = memo(function Icon({ n, s = 16, cls = "" }) {
   return (
-    <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={`shrink-0 ${cls}`}>
+    <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={`icon ${cls}`}>
       {PATHS[n]}
     </svg>
   );

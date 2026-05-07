@@ -1,28 +1,131 @@
-﻿/*
-  Shared Tailwind fragments for repeated UI patterns.
-*/
+﻿/* Tailwind CSS class constants for consistent component styling */
 
-/* SEKCJA: powłoki i kontenery */
-export const UI_SURFACE = "rounded-2xl border border-slate-700/70 bg-slate-900/70 transition-transform duration-200 hover:-translate-y-0.5";
-export const UI_SURFACE_STRONG = "rounded-2xl border border-slate-600/70 bg-slate-900/95 transition-transform duration-200 hover:-translate-y-0.5";
-export const UI_SURFACE_HEADER = "border-b border-slate-700/80 bg-slate-900/95";
+// Surface & Layout
+export const UI_SURFACE = "surface";
+export const UI_SURFACE_STRONG = "surface-strong";
+export const UI_SURFACE_HEADER = "surface-header";
 
-/* SEKCJA: typografia wspólna dla etykiet i tekstów */
-export const UI_TEXT_MUTED = "text-slate-300/85";
-export const UI_TEXT_VALUE = "text-slate-50";
-export const UI_TEXT_TITLE = "text-slate-100";
-export const UI_LABEL = "mb-1.5 block text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400";
+// Text
+export const UI_TEXT_MUTED = "text-muted";
+export const UI_TEXT_VALUE = "text-value";
+export const UI_TEXT_TITLE = "text-title";
+export const UI_LABEL = "form-label";
 
-/* SEKCJA: pola formularzy i select */
-export const UI_INPUT = "w-full rounded-xl border border-slate-700 bg-slate-950/85 px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 transition-all focus:border-cyan-400/60 focus:outline-none focus:ring-2 focus:ring-cyan-400/20";
-export const UI_SELECT = "peer w-full appearance-none rounded-xl border border-slate-700 bg-slate-950/90 py-2.5 pl-3.5 pr-10 text-sm text-slate-100 shadow-sm shadow-black/25 outline-none transition-all hover:border-slate-500 focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/20 disabled:cursor-not-allowed disabled:opacity-60";
-export const UI_SELECT_OPTION = "bg-slate-950 text-slate-100";
+// Form Fields
+export const UI_INPUT = "input-field";
+export const UI_SELECT = "select-field";
+export const UI_SELECT_OPTION = "select-option";
 
-/* SEKCJA: przyciski akcji */
-export const UI_BUTTON_PRIMARY = "relative inline-flex items-center gap-2 overflow-hidden rounded-xl border border-cyan-300/35 bg-gradient-to-r from-cyan-500/25 to-blue-500/25 px-4 py-2.5 text-[13px] font-semibold tracking-[0.04em] text-cyan-50 transition-transform duration-200 disabled:opacity-50";
-export const UI_BUTTON_PRIMARY_HOVER = "transition-transform duration-200 hover:-translate-y-0.5";
-export const UI_BUTTON_GHOST = "inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/75 font-semibold text-slate-200 transition-transform duration-200 hover:-translate-y-0.5 disabled:opacity-50";
-export const UI_BUTTON_DANGER = "inline-flex items-center gap-2 rounded-xl border border-rose-400/40 bg-rose-500/10 px-2 py-2 text-[12px] font-semibold text-rose-300 transition-transform duration-200 hover:-translate-y-0.5 disabled:opacity-50";
+// Buttons
+export const UI_BUTTON_PRIMARY = "btn-primary";
+export const UI_BUTTON_PRIMARY_HOVER = "";
+export const UI_BUTTON_GHOST = "btn-ghost";
+export const UI_BUTTON_DANGER = "btn-danger";
+export const UI_BUTTON_SECONDARY = "btn-secondary";
+export const UI_BUTTON_SMALL = "btn-primary-sm";
 
-/* SEKCJA: kompaktowe znaczniki statusu */
-export const UI_BADGE = "inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-widest whitespace-nowrap";
+// Badges
+export const UI_BADGE = "badge";
+export const UI_BADGE_DELIVERED = "badge badge-delivered";
+export const UI_BADGE_TRANSIT = "badge badge-transit";
+export const UI_BADGE_PENDING = "badge badge-pending";
+export const UI_BADGE_CANCELLED = "badge badge-cancelled";
+export const UI_BADGE_WARNING = "badge badge-warning";
+export const UI_BADGE_INFO = "badge badge-info";
+
+// Icons
+export const UI_ICON = "icon";
+export const UI_ICON_LG = "icon-lg";
+export const UI_ICON_SM = "icon-sm";
+export const UI_ICON_MUTED = "icon icon-muted";
+
+// Flex
+export const UI_FLEX = "flex";
+export const UI_FLEX_CENTER = "flex-center";
+export const UI_FLEX_BETWEEN = "flex-between";
+export const UI_FLEX_COL = "flex-col";
+export const UI_FLEX_COL_CENTER = "flex-col-center";
+
+// Grid
+export const UI_GRID_2 = "grid-2";
+export const UI_GRID_3 = "grid-3";
+export const UI_GRID_4 = "grid-4";
+
+// Spacing
+export const UI_GAP_XS = "gap-xs";
+export const UI_GAP_SM = "gap-sm";
+export const UI_GAP_MD = "gap-md";
+export const UI_GAP_LG = "gap-lg";
+export const UI_GAP_XL = "gap-xl";
+
+// Progress
+export const UI_PROGRESS_TRACK = "progress-track";
+export const UI_PROGRESS_FILL = "progress-fill";
+
+// Cards
+export const UI_CARD = "card";
+export const UI_CARD_HEADER = "card-header";
+export const UI_CARD_BODY = "card-body";
+export const UI_CARD_FOOTER = "card-footer";
+
+// Tables
+export const UI_TABLE_CONTAINER = "table-container";
+export const UI_TABLE = "table";
+export const UI_TABLE_HEADER = "table-header";
+export const UI_TABLE_HEADER_CELL = "table-header-cell";
+export const UI_TABLE_ROW = "table-row";
+export const UI_TABLE_CELL = "table-cell";
+
+// Status Dots
+export const UI_STATUS_DOT = "status-dot";
+export const UI_STATUS_DOT_DELIVERED = "status-dot-delivered";
+export const UI_STATUS_DOT_TRANSIT = "status-dot-transit";
+export const UI_STATUS_DOT_PENDING = "status-dot-pending";
+export const UI_STATUS_DOT_CANCELLED = "status-dot-cancelled";
+export const UI_STATUS_DOT_WARNING = "status-dot-warning";
+
+// Navigation
+export const UI_NAV_BAR = "nav-bar";
+export const UI_NAV_CONTAINER = "nav-container";
+export const UI_NAV_BRAND = "nav-brand";
+export const UI_NAV_MENU = "nav-menu";
+export const UI_NAV_ITEM = "nav-item";
+export const UI_NAV_ACTIONS = "nav-actions";
+
+// Sections
+export const UI_PAGE_SECTION = "page-section";
+export const UI_SECTION_TITLE = "section-title";
+export const UI_SECTION_HEADER = "section-header";
+export const UI_SECTION_DESCRIPTION = "section-description";
+
+// Empty State
+export const UI_EMPTY_STATE = "empty-state";
+export const UI_EMPTY_STATE_ICON = "empty-state-icon";
+export const UI_EMPTY_STATE_TITLE = "empty-state-title";
+export const UI_EMPTY_STATE_DESCRIPTION = "empty-state-description";
+
+// Alerts
+export const UI_ALERT = "alert";
+export const UI_ALERT_SUCCESS = "alert-success";
+export const UI_ALERT_ERROR = "alert-error";
+export const UI_ALERT_WARNING = "alert-warning";
+export const UI_ALERT_INFO = "alert-info";
+
+// Shadows
+export const UI_SHADOW_SOFT = "shadow-soft";
+export const UI_SHADOW_MEDIUM = "shadow-medium";
+export const UI_SHADOW_STRONG = "shadow-strong";
+
+// Rounded
+export const UI_ROUNDED_SM = "rounded-sm";
+export const UI_ROUNDED_MD = "rounded-md";
+export const UI_ROUNDED_LG = "rounded-lg";
+export const UI_ROUNDED_FULL = "rounded-full";
+
+// Utilities
+export const UI_MAIN_CONTAINER = "main-container";
+export const UI_LOADING_SPINNER = "loading-spinner";
+export const UI_LOADING_PULSE = "loading-pulse";
+export const UI_DIVIDER = "divider";
+export const UI_LINK = "link";
+export const UI_LINK_MUTED = "link-muted";
